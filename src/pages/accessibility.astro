@@ -1,0 +1,124 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+
+<Layout
+  title="Accessibility — Chuck Allen"
+  description="Accessibility commitment and WCAG 2.1 AA conformance statement for chuckallen.dev."
+>
+  <section class="legal-page">
+    <div class="section-container">
+      <div class="prose">
+        <h1>Accessibility Statement</h1>
+        <p class="effective-date"><strong>Last Updated:</strong> December 2, 2026</p>
+
+        <p>
+          I'm committed to making this website accessible to everyone, including people with disabilities.
+          Accessibility isn't a feature — it's a baseline requirement for any website I build, including my own.
+        </p>
+
+        <hr />
+
+        <h2>Standard</h2>
+        <p>
+          This site targets conformance with
+          <a href="https://www.w3.org/WAI/WCAG21/Understanding/" target="_blank" rel="noopener noreferrer">WCAG 2.1 Level AA</a>,
+          the standard referenced by the ADA, Section 504, and DOJ enforcement actions.
+        </p>
+
+        <hr />
+
+        <h2>What I've Done</h2>
+        <ul>
+          <li>Semantic HTML with proper heading hierarchy and landmark regions</li>
+          <li>Keyboard navigation support across all pages</li>
+          <li>Skip-to-content link for screen reader and keyboard users</li>
+          <li>Color contrast ratios meeting WCAG thresholds (4.5:1 for normal text, 3:1 for large text)</li>
+          <li>Descriptive alt text on all images</li>
+          <li>ARIA attributes where needed for interactive elements</li>
+          <li>Form inputs with visible labels and autocomplete attributes</li>
+          <li>Responsive design tested down to 320px viewport width</li>
+          <li><code>prefers-reduced-motion</code> respected for animated content</li>
+        </ul>
+
+        <hr />
+
+        <h2>Known Limitations</h2>
+        <p>
+          Third-party embedded content may not fully conform to WCAG 2.1 AA:
+        </p>
+        <ul>
+          <li><strong>Calendly scheduling widget</strong> — controlled by Calendly's own accessibility implementation</li>
+          <li><strong>Google reCAPTCHA / Cloudflare Turnstile</strong> — CAPTCHA challenges have inherent accessibility limitations</li>
+        </ul>
+        <p>
+          For any functionality provided by third-party widgets, I offer alternative contact
+          methods (email and phone) so no one is locked out.
+        </p>
+
+        <hr />
+
+        <h2>Feedback</h2>
+        <p>
+          If you experience any accessibility barrier on this site, I want to know about it.
+          Please contact me and I'll work to fix it promptly.
+        </p>
+        <ul>
+          <li><strong>Email:</strong> <a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><strong>Phone:</strong> <a href={`tel:+1${site.phone}`}>{site.phoneFormatted}</a></li>
+        </ul>
+        <p>I'll respond within 2 business days.</p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .legal-page {
+    padding: 3.5rem 0 4rem;
+    min-height: 100vh;
+  }
+
+  .legal-page h1 {
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.25rem;
+  }
+
+  .effective-date {
+    color: var(--color-text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .legal-page .prose hr {
+    margin: 3rem 0;
+  }
+
+  .legal-page .prose h2 {
+    margin-top: 0;
+    margin-bottom: 1.25rem;
+  }
+
+  .legal-page .prose h3 {
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+  }
+
+  .legal-page .prose p {
+    margin-bottom: 1.5rem;
+  }
+
+  .legal-page .prose ul,
+  .legal-page .prose ol {
+    padding-left: 1.25rem;
+    margin-top: 0.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .legal-page .prose li {
+    margin-bottom: 0.625rem;
+  }
+</style>
