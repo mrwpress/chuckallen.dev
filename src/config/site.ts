@@ -67,12 +67,14 @@ export const site: SiteConfig = {
     { label: 'Services', href: '/#services' },
     { label: 'Work', href: '/#work' },
     { label: 'About', href: '/about' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/#contact' },
   ],
 
   legalLinks: [
     { label: 'Privacy Policy', href: '/privacy' },
     { label: 'Terms & Conditions', href: '/terms' },
+    { label: 'Accessibility', href: '/accessibility' },
   ],
 
   socialLinks: [
