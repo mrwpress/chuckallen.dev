@@ -43,7 +43,7 @@ const contactOptions = [
 const turnstileSiteKey = site.turnstileSiteKey;
 ---
 
-<section class="contact-section">
+<section id="contact" class="contact-section">
   <div class="section-container">
     <!-- Heading -->
     <div class="contact-heading">
@@ -51,8 +51,8 @@ const turnstileSiteKey = site.turnstileSiteKey;
       <p class="contact-subtitle">{subtitle}</p>
     </div>
 
-    <!-- Contact option cards (scroll target for #contact) -->
-    <div id="contact" class="contact-grid contact-scroll-target">
+    <!-- Contact option cards -->
+    <div class="contact-grid">
       {contactOptions.map((option) => (
         <a
           href={option.href}
@@ -154,7 +154,6 @@ const turnstileSiteKey = site.turnstileSiteKey;
   .contact-section {
     position: relative;
     padding: 3rem 0;
-    min-height: 100vh;
     overflow: hidden;
     background: var(--color-bg);
   }
@@ -162,10 +161,6 @@ const turnstileSiteKey = site.turnstileSiteKey;
     .contact-section {
       padding: 4.5rem 0;
     }
-  }
-
-  .contact-scroll-target {
-    scroll-margin-top: 110px;
   }
 
   .contact-heading {

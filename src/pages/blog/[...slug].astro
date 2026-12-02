@@ -1,5 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Contact from '../../shared/components/Contact.astro';
+import { site } from '../../config/site';
 import { getCollection, render } from 'astro:content';
 import '../../shared/styles/prose.css';
 
@@ -42,12 +44,12 @@ const modifiedISO = post.data.modified?.toISOString();
       </div>
     </div>
   </article>
+  <Contact site={site} />
 </Layout>
 
 <style>
   .blog-post {
     padding: 3.5rem 0 4rem;
-    min-height: 100vh;
   }
 
   .post-header {
