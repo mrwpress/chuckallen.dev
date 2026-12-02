@@ -1,8 +1,8 @@
 import type { SiteConfig } from '../shared/utils/config';
 
 export const site: SiteConfig = {
-  name: 'Chuck Allen',
-  legalName: 'ChuckAllen.dev',
+  name: 'Chuck Allen Development',
+  legalName: 'Chuck Allen Ventures, LLC',
   url: 'https://chuckallen.dev',
   locale: 'en_US',
   author: 'Chuck Allen',
