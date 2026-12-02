@@ -116,4 +116,4 @@ Conformance is technically all-or-nothing — a single failure means non-conform
 
 ---
 
-Need to know where your website stands? I build accessible websites from the ground up — WCAG 2.1 AA compliant, no overlays, no shortcuts. [Get in touch.](/#contact)
+Need to know where your website stands? I build accessible websites from the ground up — WCAG 2.1 AA compliant, no overlays, no shortcuts. [Get in touch.](#contact)
