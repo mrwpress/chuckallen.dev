@@ -25,7 +25,7 @@ export const site: SiteConfig = {
 
   careerStartYear: 2008,
   priceRange: '$$',
-  calendly: 'https://calendly.com/chuck-mrwpress/30min?timezone=America/Denver',
+  calendly: 'https://calendly.com/chuck-allen-development/30min?timezone=America/Denver',
   timezone: 'America/Denver',
   turnstileSiteKey: '0x4AAAAAADoUBaBwjmsdmruu',
   gtmId: 'GTM-TPNHQVVD',
