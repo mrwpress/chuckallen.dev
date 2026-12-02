@@ -146,16 +146,6 @@ const schemas = [
 
     <slot />
 
-    <script is:inline>
-      document.addEventListener('astro:page-load', function() {
-        var hash = window.location.hash;
-        if (!hash) return;
-        var el = document.querySelector(hash);
-        if (!el) return;
-        var top = el.getBoundingClientRect().top + window.scrollY - 110;
-        window.scrollTo({ top: top, behavior: 'instant' });
-      });
-    </script>
   </body>
 </html>
 
