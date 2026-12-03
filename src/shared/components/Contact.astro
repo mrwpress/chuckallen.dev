@@ -108,7 +108,9 @@ const turnstileSiteKey = site.turnstileSiteKey;
           </div>
         </div>
 
-        <form id="chat-form" class="chat-form">
+        <form id="chat-form" class="chat-form"
+          toolname="send_message"
+          tooldescription="Send a project inquiry to Chuck Allen Development. A person reviews and replies within a few hours.">
           <label for="chat-email" class="sr-only">Your email</label>
           <input
             type="email"
@@ -117,6 +119,7 @@ const turnstileSiteKey = site.turnstileSiteKey;
             required
             placeholder="Your email"
             class="chat-input"
+            toolparamdescription="Email address to reply to"
           />
           <label for="chat-message" class="sr-only">Your message</label>
           <textarea
@@ -126,6 +129,7 @@ const turnstileSiteKey = site.turnstileSiteKey;
             rows="3"
             placeholder="Type your message..."
             class="chat-input chat-textarea"
+            toolparamdescription="Project details or question"
           ></textarea>
           {turnstileSiteKey && (
             <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="dark" data-size="flexible"></div>

@@ -1,0 +1,34 @@
+# Chuck Allen Development
+
+> Software and web development studio in Parker, Colorado serving the Denver metro area. Specializing in API integrations, automation, data analytics, and custom web applications.
+
+Chuck Allen Development is led by Chuck Allen, a senior developer with 18+ years of experience building for agencies, startups, and small businesses. The practice focuses on solving technical problems that off-the-shelf tools can't handle — connecting systems, automating workflows, and turning raw data into actionable dashboards.
+
+## Services
+
+- [Automation](https://chuckallen.dev/services/automation/): Workflow automation, scheduled tasks, and real-time alerts that eliminate repetitive manual work.
+- [API Integrations](https://chuckallen.dev/services/api-integrations/): Payment gateways, CRMs, ERPs, and custom connectors with built-in error handling.
+- [Data Visualization](https://chuckallen.dev/services/data-visualization/): Clean data pipelines and dashboards that drive decisions.
+- [Custom Dashboards](https://chuckallen.dev/services/custom-dashboards/): Role-based views, real-time metrics, built for how your team works.
+- [Website Design](https://chuckallen.dev/services/website-design/): High-performance websites on Astro with $0/month hosting.
+- [WordPress Migration](https://chuckallen.dev/services/wordpress-migration/): WordPress to Astro migrations with zero monthly cost and 95+ PageSpeed scores.
+- [Serverless Architecture](https://chuckallen.dev/services/serverless-architecture/): Cloudflare Workers, edge functions, and scalable infrastructure.
+- [Rescue Projects](https://chuckallen.dev/services/rescue-projects/): Fix broken builds, legacy code cleanup, and security hardening.
+
+## About
+
+- [About Chuck Allen](https://chuckallen.dev/about/): Background, experience, and approach.
+- [Blog](https://chuckallen.dev/blog/): Technical articles and industry analysis.
+
+## Legal
+
+- [Privacy Policy](https://chuckallen.dev/privacy/)
+- [Terms & Conditions](https://chuckallen.dev/terms/)
+- [Accessibility Statement](https://chuckallen.dev/accessibility/)
+
+## Contact
+
+- Phone: (720) 784-7604
+- Email: chuck@chuckallen.dev
+- Address: 11479 Pine Dr, Parker, CO 80134
+- [Schedule a Call](https://calendly.com/chuck-allen-development/30min?timezone=America/Denver)
