@@ -1,0 +1,27 @@
+{
+  "entries": [
+    {
+      "identifier": "urn:air:chuckallen.dev:website",
+      "displayName": "Chuck Allen Development",
+      "description": "Software and web development studio in Parker, Colorado. API integrations, automation, data analytics, and custom web applications for businesses across the Denver metro area.",
+      "type": "application/llms-txt+md",
+      "url": "https://chuckallen.dev/llms.txt",
+      "representativeQueries": [
+        "hire a web developer in Denver Colorado",
+        "API integration services near Parker CO",
+        "business automation developer Colorado",
+        "WordPress to Astro migration",
+        "custom dashboard developer Denver"
+      ],
+      "capabilities": [
+        "web-development",
+        "api-integration",
+        "automation",
+        "data-analytics",
+        "wordpress-migration"
+      ],
+      "tags": ["developer", "colorado", "denver", "parker", "astro", "react", "nodejs"],
+      "updatedAt": "2026-12-03"
+    }
+  ]
+}
