@@ -51,11 +51,11 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
       </div>
       <hr class="card-divider" />
       <p class="ts-text"></p>
-      <span class="ts-read-more">Read Full Review</span>
+      <a class="ts-read-more" target="_blank" rel="noopener noreferrer">Read Full Review</a>
       <div class="card-author">
-        <span class="ts-avatar-link"></span>
+        <a class="ts-avatar-link" target="_blank" rel="noopener noreferrer"></a>
         <div>
-          <span class="ts-name-link"></span>
+          <a class="ts-name-link" target="_blank" rel="noopener noreferrer"></a>
           <div class="ts-time"></div>
         </div>
       </div>
@@ -281,21 +281,20 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
     const textEl = clone.querySelector('.ts-text') as HTMLElement;
     textEl.textContent = `"${review.text}"`;
 
-    // Avatar (GBP suspended — rendered as span, not link)
-    const avatarEl = clone.querySelector('.ts-avatar-link') as HTMLElement;
+    const avatarEl = clone.querySelector('.ts-avatar-link') as HTMLAnchorElement;
+    if (review.url) avatarEl.href = review.url;
     if (review.avatar) {
       avatarEl.innerHTML = `<img src="${review.avatar}" alt="" style="width:59px;height:59px;border-radius:9999px;object-fit:cover" loading="lazy" decoding="async" referrerpolicy="no-referrer" />`;
     } else {
       avatarEl.innerHTML = `<div style="width:59px;height:59px;border-radius:9999px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1.125rem;background:linear-gradient(135deg,rgba(220,38,38,0.4),rgba(220,38,38,0.15))" aria-hidden="true">${review.name.charAt(0)}</div>`;
     }
 
-    // Name (GBP suspended — rendered as span, not link)
-    const nameEl = clone.querySelector('.ts-name-link') as HTMLElement;
+    const nameEl = clone.querySelector('.ts-name-link') as HTMLAnchorElement;
     nameEl.textContent = review.name;
+    if (review.url) nameEl.href = review.url;
 
-    // "Read Full Review" (GBP suspended — rendered as span, not link)
-    const readMore = clone.querySelector('.ts-read-more') as HTMLElement;
-    readMore.dataset.checkTruncation = 'true';
+    const readMore = clone.querySelector('.ts-read-more') as HTMLAnchorElement;
+    if (review.url) readMore.href = review.url;
 
     (clone.querySelector('.ts-time') as HTMLElement).textContent = review.time;
 
@@ -306,7 +305,18 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
     if (ratingEl) ratingEl.textContent = data.rating.toFixed(1);
     if (countEl) countEl.textContent = `(${data.count} reviews)`;
 
-    if (ratingEl) ratingEl.textContent; // mapsUrl links removed while GBP suspended
+    // Rating/count link to Google Maps listing
+    if (ratingEl?.parentElement && data.mapsUrl) {
+      const link = document.createElement('a');
+      link.href = data.mapsUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.style.cssText = 'display:flex;align-items:center;gap:0.75rem;text-decoration:none;color:inherit';
+      const parent = ratingEl.parentElement;
+      const children = Array.from(parent.querySelectorAll('.rating-value, .rating-count'));
+      children.forEach(c => link.appendChild(c));
+      parent.appendChild(link);
+    }
 
     // Only show 5-star reviews
     const fiveStarReviews = data.reviews.filter((r: any) => r.rating === 5);
