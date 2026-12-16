@@ -246,7 +246,7 @@ const { site } = Astro.props;
   }
 
   .mobile-nav-toggle {
-    display: flex;
+    display: flex !important;
     align-items: center;
     justify-content: space-between;
     width: 100%;
@@ -254,6 +254,7 @@ const { site } = Astro.props;
     border: none;
     cursor: pointer;
     text-align: left;
+    font-family: inherit;
   }
 
   .mobile-nav-chevron {
