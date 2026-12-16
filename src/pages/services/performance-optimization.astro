@@ -1,0 +1,590 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GridBackground from '../../shared/components/GridBackground.astro';
+import BadgeWheel from '../../shared/components/BadgeWheel.astro';
+import Contact from '../../shared/components/Contact.astro';
+import { site } from '../../config/site';
+import { yearsExperience } from '../../shared/utils/config';
+import { serviceSchema } from '../../shared/utils/schema';
+import GoogleReviewBadge from '../../components/GoogleReviewBadge.astro';
+import Testimonials from '../../components/Testimonials.astro';
+
+const years = yearsExperience(site);
+const pageUrl = new URL('/services/performance-optimization/', site.url).href;
+
+const schema = serviceSchema({
+  name: 'Performance Optimization Services',
+  description: 'Website and application performance optimization. Core Web Vitals, page speed, code cleanup, security hardening, and infrastructure tuning.',
+  url: pageUrl,
+  site,
+  serviceType: 'Performance Optimization',
+  category: 'Web Development',
+});
+
+const badgeItems = [
+  { label: 'Core Web Vitals', icon: '/images/badge-performance.svg' },
+  { label: 'Page Speed', icon: '/images/badge-zap.svg' },
+  { label: 'Code Cleanup', icon: '/images/badge-code.svg' },
+  { label: 'Security Hardening', icon: '/images/badge-shield-check.svg' },
+  { label: 'Architecture', icon: '/images/badge-layers.svg' },
+  { label: 'Post-Launch Support', icon: '/images/badge-headset.svg' },
+];
+---
+
+<Layout
+  title="Performance Optimization Services — Chuck Allen Development"
+  description={`Website and application performance optimization. Core Web Vitals, page speed, code cleanup, security hardening. ${years}+ years turning slow sites into fast ones.`}
+  extraSchemas={[schema]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <GridBackground />
+    <div class="hero-inner section-container">
+      <div class="hero-row">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Performance Optimization</p>
+          <h1 class="hero-title">Your site is slow<br /><span class="hero-accent">and it's costing you money.</span></h1>
+          <p class="hero-sub">
+            Every second your page takes to load, visitors leave. Google pushes you down in search results.
+            Conversion rates drop. The data is clear. Slow sites lose customers to competitors who invested
+            in speed. The good news is most performance problems have specific, fixable causes.
+          </p>
+          <ul class="hero-points">
+            <li><span class="hero-icon" aria-hidden="true">⚡</span>Sub-second load times</li>
+            <li><span class="hero-icon" aria-hidden="true">🏆</span>PageSpeed 95 to 100</li>
+            <li><span class="hero-icon" aria-hidden="true">🔍</span>Full performance audit</li>
+            <li><span class="hero-icon" aria-hidden="true">🛡️</span>Security hardening</li>
+            <li><span class="hero-icon" aria-hidden="true">🧹</span>Code cleanup and modernization</li>
+            <li><span class="hero-icon" aria-hidden="true">📱</span>Mobile optimization</li>
+          </ul>
+          <div class="hero-actions">
+            <a href={site.calendly} target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Call</a>
+            <a href="#what-gets-fixed" class="btn-outline">See What Gets Fixed</a>
+            <GoogleReviewBadge />
+          </div>
+        </div>
+        <div class="hero-wheel">
+          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-marquee-mobile">
+      <BadgeWheel items={badgeItems} />
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">What Slow Actually Costs You</h2>
+      <p class="section-subtitle">
+        Performance isn't a vanity metric. It directly affects revenue, search rankings, and whether visitors stay long enough to become customers.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">📉</span> Search rankings dropping</h3>
+          <p class="card-desc">Google uses Core Web Vitals as a ranking signal. If your site fails LCP, CLS, or INP, you're losing positions to competitors whose sites pass. Even if your content is better.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🚪</span> Visitors leaving before loading</h3>
+          <p class="card-desc">53% of mobile visitors abandon a page that takes longer than 3 seconds. Every second of delay costs you real people who will never come back.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">💸</span> Paying for speed you're not getting</h3>
+          <p class="card-desc">Premium hosting, caching plugins, CDN add-ons. You're paying for performance tools but your site still scores under 50 on PageSpeed. The problem isn't the hosting. It's the code.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔒</span> Security vulnerabilities piling up</h3>
+          <p class="card-desc">Outdated dependencies, unpatched plugins, exposed admin panels. Performance problems and security problems often share the same root cause. Neglected infrastructure.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🍝</span> Code nobody wants to touch</h3>
+          <p class="card-desc">The last developer left behind spaghetti code, no documentation, and a build process that breaks randomly. Every small change is a gamble.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">📱</span> Desktop-only design in a mobile world</h3>
+          <p class="card-desc">Over 60% of web traffic is mobile. If your site was designed for desktop and "made responsive" as an afterthought, your mobile visitors are getting a degraded experience.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Gets Fixed -->
+  <section id="what-gets-fixed" class="section">
+    <GridBackground blobColor="rgba(220,38,38,0.04)" />
+    <div class="section-container">
+      <h2 class="section-title">What I Fix</h2>
+      <p class="section-subtitle">
+        Not a list of generic recommendations. Targeted fixes with measurable before-and-after results.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Core Web Vitals passing</h3>
+          <p class="card-desc">LCP, CLS, INP. The three metrics Google uses to evaluate your site. I bring all three into the green with specific, targeted fixes.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Image optimization</h3>
+          <p class="card-desc">Proper formats (AVIF, WebP), responsive sizes, lazy loading, correct priority hints. Images are usually the single biggest performance win.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> JavaScript and CSS cleanup</h3>
+          <p class="card-desc">Remove unused code, defer non-critical scripts, eliminate render-blocking resources. Ship only what the page actually needs.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Caching and CDN configuration</h3>
+          <p class="card-desc">Proper cache headers, edge caching, immutable asset hashing. Returning visitors should never re-download resources they already have.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Security hardening</h3>
+          <p class="card-desc">Dependency updates, vulnerability patching, header security, admin lockdown. Performance and security get fixed together.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Code modernization</h3>
+          <p class="card-desc">Legacy PHP, outdated WordPress themes, deprecated APIs. Cleaned up or replaced with modern code that the next developer can actually follow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prose -->
+  <section class="section">
+    <div class="section-container">
+      <div class="prose-block">
+        <h2 class="section-title">Optimize or Rebuild. I'll Be Honest About It.</h2>
+        <p class="prose-text">
+          Not every slow site needs a rebuild. Sometimes the architecture is sound and the problems
+          are specific. Unoptimized images, render-blocking scripts, missing cache headers. Those
+          have targeted fixes that deliver dramatic results without touching the foundation.
+        </p>
+        <p class="prose-text">
+          But sometimes the platform itself is the bottleneck. If you're on a WordPress site with
+          40 plugins, a page builder theme, and shared hosting, no amount of optimization will get
+          you to sub-second loads. A migration to modern architecture costs less than endlessly
+          patching what's fundamentally slow.
+        </p>
+        <p class="prose-text">
+          I've taken client sites from PageSpeed scores in the 30s and 40s to 95+. Some of them are
+          on the homepage with live links you can test yourself. I'll tell you honestly which approach
+          your site needs.
+        </p>
+        <p class="prose-text prose-highlight">
+          {years}+ years diagnosing and fixing performance problems across WordPress, React, Node,
+          and modern frameworks. I've seen the same patterns hundreds of times, which means your
+          fix is usually faster than you'd expect.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        From audit to measurable improvement. No mystery.
+      </p>
+      <div class="steps-row">
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">1</span> Performance audit</h3>
+          <p class="step-desc">Free call plus a full technical audit. Lighthouse scores, Core Web Vitals, waterfall analysis, code review, security scan. You get a written report with prioritized fixes.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">2</span> Biggest wins first</h3>
+          <p class="step-desc">Prioritized by impact. The changes that move the needle most get shipped first. You see measurable improvement within days, not months.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">3</span> Verify and monitor</h3>
+          <p class="step-desc">PageSpeed retested, Core Web Vitals confirmed in Search Console, before-and-after report delivered. Ongoing monitoring available to catch regressions early.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">Related Services</h2>
+      <p class="section-subtitle">Performance optimization often leads into these.</p>
+      <div class="related-row">
+        <a href="/services/website-design/" class="related-card card">
+          <h3 class="related-name">Website Design &amp; Development</h3>
+          <p class="related-desc">When optimization isn't enough, a modern rebuild on fast architecture eliminates performance problems at the source.</p>
+        </a>
+        <a href="/services/automation/" class="related-card card">
+          <h3 class="related-name">Workflow Automation</h3>
+          <p class="related-desc">Once your site is fast, automate the monitoring. Scheduled audits, threshold alerts, performance regression checks.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials />
+
+  <!-- Contact -->
+  <Contact
+    site={site}
+    title="Let's Make Your Site Fast"
+    subtitle="30 minutes. I'll look at your site and tell you exactly what's slowing it down and what it takes to fix it."
+  />
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 5.5rem 0 1.5rem;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .hero { padding: 8rem 0 1.5rem; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .hero-row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 3.75rem;
+    }
+  }
+
+  .hero-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-wheel {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .hero-wheel {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+    }
+  }
+
+  .hero-marquee-mobile {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .hero-marquee-mobile { display: none; }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+    margin-bottom: 0.625rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .hero-title { font-size: 3rem; }
+  }
+  @media (min-width: 1024px) {
+    .hero-title { font-size: 4rem; }
+  }
+
+  .hero-accent {
+    color: var(--color-accent-light);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    max-width: 560px;
+  }
+  @media (min-width: 768px) {
+    .hero-sub { font-size: 1.125rem; }
+  }
+
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .hero-points { gap: 1rem 2.5rem; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-points { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .hero-points li {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  @media (min-width: 768px) {
+    .hero-points li { font-size: 1.125rem; }
+  }
+
+  .hero-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  /* ── Sections ── */
+  .section {
+    position: relative;
+    padding: 3rem 0;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .section { padding: 4.5rem 0; }
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text);
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .section-title { font-size: 2.25rem; }
+  }
+  @media (min-width: 1024px) {
+    .section-title { font-size: 3rem; }
+  }
+
+  .section-subtitle {
+    color: var(--color-text-muted);
+    font-size: 0.9375rem;
+    max-width: 600px;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+  @media (min-width: 768px) {
+    .section-subtitle {
+      font-size: 1.125rem;
+      margin-bottom: 3rem;
+    }
+  }
+
+  /* ── Card Grid ── */
+  .card-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .card-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .card-item {
+    padding: 1.25rem;
+    transition: border-color 0.2s ease;
+  }
+  @media (min-width: 768px) {
+    .card-item { padding: 1.5rem; }
+  }
+  .card-item:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+  @media (min-width: 768px) {
+    .card-header { font-size: 1.125rem; }
+  }
+
+  .card-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .card-desc {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 768px) {
+    .card-desc { font-size: 0.875rem; }
+  }
+
+  .check-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: var(--radius-full);
+    background: rgba(34, 197, 94, 0.12);
+    color: #22c55e;
+    font-size: 0.75rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ── Prose Block ── */
+  .prose-block {
+    max-width: 680px;
+  }
+
+  .prose-text {
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 1.25rem;
+  }
+  @media (min-width: 768px) {
+    .prose-text { font-size: 1.0625rem; }
+  }
+
+  .prose-highlight {
+    color: var(--color-text-secondary);
+    font-weight: 500;
+  }
+
+  /* ── Steps ── */
+  .steps-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .steps-row {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .step-card {
+    padding: 1.5rem;
+    transition: border-color 0.2s ease;
+  }
+  .step-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+  @media (min-width: 768px) {
+    .step-header { font-size: 1.125rem; }
+  }
+
+  .step-num {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: var(--radius-full);
+    background: var(--color-accent-dim);
+    color: var(--color-accent-light);
+    font-weight: 700;
+    font-size: 0.8125rem;
+    flex-shrink: 0;
+  }
+
+  .step-desc {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+    padding-left: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .step-desc { font-size: 0.875rem; }
+  }
+
+  /* ── Related Services ── */
+  .related-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .related-row {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+  }
+
+  .related-card {
+    display: block;
+    padding: 1.5rem;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+    text-decoration: none;
+  }
+  .related-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+  }
+
+  .related-name {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+    margin-bottom: 0.5rem;
+  }
+  @media (min-width: 768px) {
+    .related-name { font-size: 1.125rem; }
+  }
+
+  .related-desc {
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+  }
+  @media (min-width: 768px) {
+    .related-desc { font-size: 0.875rem; }
+  }
+</style>

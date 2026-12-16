@@ -1,0 +1,294 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GridBackground from '../../shared/components/GridBackground.astro';
+import BadgeWheel from '../../shared/components/BadgeWheel.astro';
+import Contact from '../../shared/components/Contact.astro';
+import { site } from '../../config/site';
+import { yearsExperience } from '../../shared/utils/config';
+import { serviceSchema } from '../../shared/utils/schema';
+import GoogleReviewBadge from '../../components/GoogleReviewBadge.astro';
+import Testimonials from '../../components/Testimonials.astro';
+
+const years = yearsExperience(site);
+const pageUrl = new URL('/services/custom-software/', site.url).href;
+
+const schema = serviceSchema({
+  name: 'Custom Software & SaaS Development',
+  description: 'Custom desktop applications, web tools, and SaaS platforms built to solve specific business problems. Tauri, React, Node.js, and modern architecture.',
+  url: pageUrl,
+  site,
+  serviceType: 'Custom Software Development',
+  category: 'Software Development',
+});
+
+const badgeItems = [
+  { label: 'Desktop Apps', icon: '/images/badge-performance.svg' },
+  { label: 'Web Applications', icon: '/images/badge-code.svg' },
+  { label: 'API Integrations', icon: '/images/badge-api.svg' },
+  { label: 'Automation', icon: '/images/badge-automation.svg' },
+  { label: 'Data Pipelines', icon: '/images/badge-chart.svg' },
+  { label: 'Post-Launch Support', icon: '/images/badge-headset.svg' },
+];
+---
+
+<Layout
+  title="Custom Software & SaaS Development. Chuck Allen Development"
+  description={`Custom desktop apps, web tools, and SaaS platforms built to solve specific business problems. Tauri, React, Node.js. ${years}+ years building software that works.`}
+  extraSchemas={[schema]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <GridBackground />
+    <div class="hero-inner section-container">
+      <div class="hero-row">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Custom Software &amp; SaaS Development</p>
+          <h1 class="hero-title">The tool you need<br /><span class="hero-accent">doesn't exist yet.</span></h1>
+          <p class="hero-sub">
+            You've searched for an off-the-shelf solution. Nothing fits. The tools that come close
+            are missing the one feature that matters for your workflow, or they charge per seat for
+            capabilities you'll never use. When the right tool doesn't exist, the answer is building it.
+          </p>
+          <ul class="hero-points">
+            <li><span class="hero-icon" aria-hidden="true">🖥️</span>Desktop applications</li>
+            <li><span class="hero-icon" aria-hidden="true">🌐</span>Web-based tools</li>
+            <li><span class="hero-icon" aria-hidden="true">📊</span>Internal dashboards</li>
+            <li><span class="hero-icon" aria-hidden="true">🔗</span>API-driven platforms</li>
+            <li><span class="hero-icon" aria-hidden="true">🤖</span>Automated pipelines</li>
+            <li><span class="hero-icon" aria-hidden="true">🔑</span>You own the code</li>
+          </ul>
+          <div class="hero-actions">
+            <a href={site.calendly} target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Call</a>
+            <a href="#what-i-build" class="btn-outline">See What I Build</a>
+            <GoogleReviewBadge />
+          </div>
+        </div>
+        <div class="hero-wheel">
+          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-marquee-mobile">
+      <BadgeWheel items={badgeItems} />
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">Why Off-the-Shelf Isn't Working</h2>
+      <p class="section-subtitle">
+        SaaS tools solve general problems. Your business has specific ones. That gap between "almost works" and "actually works" is where custom software lives.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🧩</span> 80% of what you need, 0% of what matters</h3>
+          <p class="card-desc">The tool handles the basics fine. But the specific workflow your business depends on. the thing that makes you different. it can't do. So your team works around it manually.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">💸</span> Per-seat pricing killing your margins</h3>
+          <p class="card-desc">$30/user/month for 25 people is $9,000/year. for a tool that covers half your needs. Custom software has no per-seat fees. Build once, use everywhere.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔒</span> Locked into someone else's roadmap</h3>
+          <p class="card-desc">The feature you requested 18 months ago is still "on the roadmap." Meanwhile, you're paying monthly for a promise that may never ship. Your software should evolve when you need it to. not when a vendor gets around to it.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">📋</span> Spreadsheets running critical operations</h3>
+          <p class="card-desc">Your most important process runs on a spreadsheet someone built three years ago. It's fragile, it doesn't scale, and nobody wants to be the one who breaks it. That's not a tool. that's a liability.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔗</span> Can't integrate with your other systems</h3>
+          <p class="card-desc">The tool works in isolation but can't talk to your CRM, your accounting software, or your internal database. So your team manually bridges the gaps. again.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">📡</span> No visibility into your own data</h3>
+          <p class="card-desc">The SaaS tool has your data but won't let you query it, export it cleanly, or build custom reports. You're paying to store data you can't fully access.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What I Build -->
+  <section id="what-i-build" class="section">
+    <GridBackground blobColor="rgba(220,38,38,0.04)" />
+    <div class="section-container">
+      <h2 class="section-title">What Custom Software Looks Like</h2>
+      <p class="section-subtitle">
+        Not a startup MVP. Purpose-built tools that solve the specific problem your business has today. with architecture that handles growth tomorrow.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Desktop applications</h3>
+          <p class="card-desc">Native desktop apps built with Tauri and React. Fast, lightweight, cross-platform. Local data storage, offline capability, system integration. No browser required.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Internal business tools</h3>
+          <p class="card-desc">The tools your team uses every day. intake systems, booking flows, calculators, inventory trackers, approval workflows. Built around how your team actually works.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Automated pipelines</h3>
+          <p class="card-desc">Data scraping, enrichment, processing, and delivery. running on schedules with monitoring and failure alerts. Set it up once, let it run unattended.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> API-driven platforms</h3>
+          <p class="card-desc">Backend services that connect to everything. third-party APIs, databases, webhooks, real-time event streams. The backbone that ties your systems together.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Reporting and analytics tools</h3>
+          <p class="card-desc">Custom dashboards with real-time data, interactive charts, filtered views, and export capabilities. Built for your specific KPIs, not a generic template.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Client-facing portals</h3>
+          <p class="card-desc">White-label tools your clients log into. project status, billing, deliverables, communication. Branded to your company and hosted on your infrastructure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prose -->
+  <section class="section">
+    <div class="section-container">
+      <div class="prose-block">
+        <h2 class="section-title">What I've Built</h2>
+        <p class="prose-text">
+          I built my own lead generation pipeline from scratch. it scrapes business data from Google Places,
+          enriches contacts by crawling websites for emails, runs automated Lighthouse audits that generate
+          branded PDF reports, sends personalized multi-stage outreach through Mailgun, and tracks engagement
+          through real-time webhooks. The entire system runs on cron schedules with a React dashboard for
+          monitoring and management. It replaced what would have been $200+/month in SaaS subscriptions
+          with a tool that does exactly what I need.
+        </p>
+        <p class="prose-text">
+          I also built a desktop bookkeeping and invoicing application using Tauri and React. PDF invoice
+          generation, Harvest time-tracking import, SQLite database, and local-first architecture that
+          works without an internet connection.
+        </p>
+        <p class="prose-text prose-highlight">
+          {years}+ years building software. from internal tools and automation pipelines to full-stack
+          web applications. I build what you need, you own the code, and there are no recurring fees
+          for using your own tool.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        Custom software doesn't have to be a six-month ordeal. Most tools I build ship in weeks, not quarters.
+      </p>
+      <div class="steps-row">
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">1</span> Define the problem</h3>
+          <p class="step-desc">Free strategy call. Walk me through the workflow that's broken, the tool that's missing, or the process that needs automating. I'll tell you what it takes to build it. scope, timeline, and cost.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">2</span> Build in iterations</h3>
+          <p class="step-desc">Core functionality ships first. You use it with real data, give feedback, and we refine. No six-month waterfall. working software in your hands within weeks.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">3</span> Deploy and evolve</h3>
+          <p class="step-desc">Your tool goes live. You own the code, the data, and every account. As your business evolves, the tool evolves with it. Post-launch support included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">Related Services</h2>
+      <p class="section-subtitle">Custom software often connects to these.</p>
+      <div class="related-row">
+        <a href="/services/api-integrations/" class="related-card card">
+          <h3 class="related-name">API Integrations</h3>
+          <p class="related-desc">Your custom tool needs to talk to your existing systems. Robust integrations that keep data flowing.</p>
+        </a>
+        <a href="/services/automation/" class="related-card card">
+          <h3 class="related-name">Workflow Automation</h3>
+          <p class="related-desc">The tool handles the logic. Automation handles the scheduling, monitoring, and alerts around it.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials />
+
+  <!-- Contact -->
+  <Contact
+    site={site}
+    title="Let's Build the Tool You Actually Need"
+    subtitle="30 minutes. Tell me what's missing and I'll tell you what it takes to build it."
+  />
+</Layout>
+
+<style>
+  .hero { position: relative; padding: 5.5rem 0 1.5rem; overflow: hidden; }
+  @media (min-width: 768px) { .hero { padding: 8rem 0 1.5rem; } }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-row { display: flex; flex-direction: column; gap: 2.5rem; }
+  @media (min-width: 1024px) { .hero-row { flex-direction: row; align-items: flex-start; gap: 3.75rem; } }
+  .hero-content { flex: 1; min-width: 0; }
+  .hero-wheel { display: none; }
+  @media (min-width: 1024px) { .hero-wheel { display: flex; flex-shrink: 0; align-items: center; justify-content: center; min-height: 500px; } }
+  .hero-marquee-mobile { position: relative; z-index: 1; margin-top: 1.5rem; }
+  @media (min-width: 1024px) { .hero-marquee-mobile { display: none; } }
+  .hero-eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent-light); margin-bottom: 0.625rem; }
+  .hero-title { font-size: 2rem; font-weight: 500; color: var(--color-text); line-height: 1.2; margin-bottom: 0.75rem; }
+  @media (min-width: 768px) { .hero-title { font-size: 3rem; } }
+  @media (min-width: 1024px) { .hero-title { font-size: 4rem; } }
+  .hero-accent { color: var(--color-accent-light); }
+  .hero-sub { font-size: 1rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1rem; max-width: 560px; }
+  @media (min-width: 768px) { .hero-sub { font-size: 1.125rem; } }
+  .hero-points { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
+  @media (min-width: 768px) { .hero-points { gap: 1rem 2.5rem; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .hero-points { grid-template-columns: repeat(3, 1fr); } }
+  .hero-points li { font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); display: flex; align-items: center; gap: 0.625rem; }
+  @media (min-width: 768px) { .hero-points li { font-size: 1.125rem; } }
+  .hero-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .section { position: relative; padding: 3rem 0; overflow: hidden; }
+  @media (min-width: 768px) { .section { padding: 4.5rem 0; } }
+  .section-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.75rem; }
+  @media (min-width: 768px) { .section-title { font-size: 2.25rem; } }
+  @media (min-width: 1024px) { .section-title { font-size: 3rem; } }
+  .section-subtitle { color: var(--color-text-muted); font-size: 0.9375rem; max-width: 600px; margin-bottom: 2rem; line-height: 1.7; }
+  @media (min-width: 768px) { .section-subtitle { font-size: 1.125rem; margin-bottom: 3rem; } }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  .card-item { padding: 1.25rem; transition: border-color 0.2s ease; }
+  @media (min-width: 768px) { .card-item { padding: 1.5rem; } }
+  .card-item:hover { border-color: rgba(255, 255, 255, 0.15); }
+  .card-header { display: flex; align-items: center; gap: 0.625rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .card-header { font-size: 1.125rem; } }
+  .card-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .card-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .card-desc { font-size: 0.875rem; } }
+  .check-icon { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: var(--radius-full); background: rgba(34, 197, 94, 0.12); color: #22c55e; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+  .prose-block { max-width: 680px; }
+  .prose-text { font-size: 0.9375rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1.25rem; }
+  @media (min-width: 768px) { .prose-text { font-size: 1.0625rem; } }
+  .prose-highlight { color: var(--color-text-secondary); font-weight: 500; }
+  .steps-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .steps-row { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .step-card { padding: 1.5rem; transition: border-color 0.2s ease; }
+  .step-card:hover { border-color: rgba(255, 255, 255, 0.15); }
+  .step-header { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .step-header { font-size: 1.125rem; } }
+  .step-num { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-full); background: var(--color-accent-dim); color: var(--color-accent-light); font-weight: 700; font-size: 0.8125rem; flex-shrink: 0; }
+  .step-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); padding-left: 2.5rem; }
+  @media (min-width: 768px) { .step-desc { font-size: 0.875rem; } }
+  .related-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .related-row { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  .related-card { display: block; padding: 1.5rem; transition: border-color 0.2s ease, transform 0.2s ease; text-decoration: none; }
+  .related-card:hover { border-color: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+  .related-name { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .related-name { font-size: 1.125rem; } }
+  .related-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .related-desc { font-size: 0.875rem; } }
+</style>

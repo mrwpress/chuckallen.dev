@@ -1,0 +1,295 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GridBackground from '../../shared/components/GridBackground.astro';
+import BadgeWheel from '../../shared/components/BadgeWheel.astro';
+import Contact from '../../shared/components/Contact.astro';
+import { site } from '../../config/site';
+import { yearsExperience } from '../../shared/utils/config';
+import { serviceSchema } from '../../shared/utils/schema';
+import GoogleReviewBadge from '../../components/GoogleReviewBadge.astro';
+import Testimonials from '../../components/Testimonials.astro';
+
+const years = yearsExperience(site);
+const pageUrl = new URL('/services/data-tracking/', site.url).href;
+
+const schema = serviceSchema({
+  name: 'Data Aggregation & Tracking Services',
+  description: 'Custom data pipelines that collect, clean, and unify data from scattered sources into a single source of truth with real-time tracking and monitoring.',
+  url: pageUrl,
+  site,
+  serviceType: 'Data Aggregation & Tracking',
+  category: 'Data & Analytics',
+});
+
+const badgeItems = [
+  { label: 'Data Pipelines', icon: '/images/badge-chart.svg' },
+  { label: 'Real-Time Tracking', icon: '/images/badge-activity.svg' },
+  { label: 'API Integrations', icon: '/images/badge-api.svg' },
+  { label: 'Webhooks', icon: '/images/badge-automation.svg' },
+  { label: 'Custom Solutions', icon: '/images/badge-puzzle.svg' },
+  { label: 'Post-Launch Support', icon: '/images/badge-headset.svg' },
+];
+---
+
+<Layout
+  title="Data Aggregation & Tracking Services. Chuck Allen Development"
+  description={`Custom data pipelines that unify scattered data into a single source of truth. Real-time tracking, webhook integrations, and automated monitoring. ${years}+ years experience.`}
+  extraSchemas={[schema]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <GridBackground />
+    <div class="hero-inner section-container">
+      <div class="hero-row">
+        <div class="hero-content">
+          <p class="hero-eyebrow">Data Aggregation &amp; Tracking</p>
+          <h1 class="hero-title">Your data is everywhere.<br /><span class="hero-accent">Your answers are nowhere.</span></h1>
+          <p class="hero-sub">
+            Sales data in one tool. Marketing metrics in another. Customer interactions in a third.
+            Operational numbers buried in spreadsheets. Your business generates data constantly
+            but it's scattered across so many systems that getting the full picture takes hours
+            of manual assembly.
+          </p>
+          <ul class="hero-points">
+            <li><span class="hero-icon" aria-hidden="true">🔗</span>Unified data sources</li>
+            <li><span class="hero-icon" aria-hidden="true">📡</span>Real-time tracking</li>
+            <li><span class="hero-icon" aria-hidden="true">🔔</span>Automated alerts</li>
+            <li><span class="hero-icon" aria-hidden="true">🧹</span>Clean, validated data</li>
+            <li><span class="hero-icon" aria-hidden="true">📊</span>Single source of truth</li>
+            <li><span class="hero-icon" aria-hidden="true">🔄</span>Webhook integrations</li>
+          </ul>
+          <div class="hero-actions">
+            <a href={site.calendly} target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Call</a>
+            <a href="#what-gets-unified" class="btn-outline">See What Gets Unified</a>
+            <GoogleReviewBadge />
+          </div>
+        </div>
+        <div class="hero-wheel">
+          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-marquee-mobile">
+      <BadgeWheel items={badgeItems} />
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">The Data You Have vs. the Data You Can Use</h2>
+      <p class="section-subtitle">
+        Most businesses don't lack data. They lack a way to see it in one place, trust that it's accurate, and act on it before the moment passes.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🧩</span> Data trapped in silos</h3>
+          <p class="card-desc">Every tool has its own dashboard, its own export format, its own version of the truth. Getting a complete picture means logging into six platforms and mentally stitching the numbers together.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">📋</span> Manual reporting eating hours</h3>
+          <p class="card-desc">Someone on your team spends half a day every week pulling CSVs, pasting into spreadsheets, and formatting reports. The same process, the same sources. just different numbers.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🤷</span> Nobody trusts the numbers</h3>
+          <p class="card-desc">Two people pull the same metric and get different results. When there's no single source of truth, every meeting starts with debating which numbers are right instead of acting on them.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🕐</span> Stale data driving decisions</h3>
+          <p class="card-desc">By the time the report is compiled, the data is days old. You're making decisions based on where things were last week, not where they are right now.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔔</span> Problems found too late</h3>
+          <p class="card-desc">The dip happened three days ago. The spike went unnoticed. Without real-time monitoring, you're always reacting to problems that could have been caught as they happened.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">💸</span> Paying for analytics you can't use</h3>
+          <p class="card-desc">GA4, Mixpanel, Amplitude. powerful tools that nobody on your team can configure properly. You're paying for insights that stay locked behind a learning curve nobody has time for.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- What Gets Unified -->
+  <section id="what-gets-unified" class="section">
+    <GridBackground blobColor="rgba(220,38,38,0.04)" />
+    <div class="section-container">
+      <h2 class="section-title">What Your Data Pipeline Looks Like</h2>
+      <p class="section-subtitle">
+        Custom-built to match how your business actually generates and uses data. Not a generic BI tool. a pipeline designed for your specific sources and questions.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Source integration</h3>
+          <p class="card-desc">APIs, webhooks, databases, spreadsheets, CSV exports. whatever your data looks like today, it gets connected. Pull from every system your business touches into one unified pipeline.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Data cleaning and validation</h3>
+          <p class="card-desc">Deduplication, format normalization, missing value handling, outlier detection. Data goes in messy, comes out clean and consistent. every time, automatically.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Real-time event tracking</h3>
+          <p class="card-desc">Webhooks that capture events as they happen. form submissions, purchases, email engagement, API calls. No polling, no batch processing, no delay.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Conversion and attribution tracking</h3>
+          <p class="card-desc">Know which channel, campaign, or touchpoint led to each conversion. Cross-reference ad clicks with form submissions, phone calls, and revenue. in one place.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Automated monitoring and alerts</h3>
+          <p class="card-desc">Set thresholds on any metric. When something crosses the line, the right person gets notified. Slack, email, SMS. No more end-of-month surprises.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Scheduled reporting</h3>
+          <p class="card-desc">Daily, weekly, monthly. reports generated from live data and delivered where your team actually looks. No more manual builds, no more version confusion.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prose -->
+  <section class="section">
+    <div class="section-container">
+      <div class="prose-block">
+        <h2 class="section-title">Built This Way Myself</h2>
+        <p class="prose-text">
+          My own outreach pipeline is a data aggregation system at its core. scraping business data
+          from Google Places, enriching it with contact information from websites, feeding it through
+          a multi-stage email campaign, and capturing engagement events through real-time Mailgun webhooks.
+          Every event updates the source sheet instantly. The dashboard shows the full pipeline funnel
+          from scrape to close.
+        </p>
+        <p class="prose-text">
+          I also built the tracking infrastructure for my Google Ads campaigns. cross-referencing
+          Ads click data with GA4 sessions, CallRail phone attribution, and offline conversion uploads.
+          When 30-40% of clicks are invisible to analytics (Safari, Firefox, ad blockers), you need
+          custom pipelines to fill the gaps.
+        </p>
+        <p class="prose-text prose-highlight">
+          {years}+ years building data systems that work in the real world. where APIs rate-limit,
+          webhooks arrive out of order, and data formats change without warning. Your pipeline gets
+          built with retry logic, error handling, and monitoring from day one.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        From scattered data to unified pipeline. a clear process built around your specific sources and questions.
+      </p>
+      <div class="steps-row">
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">1</span> Map your data landscape</h3>
+          <p class="step-desc">Free strategy call. Walk me through every system that generates data you care about. CRMs, ad platforms, payment processors, spreadsheets, APIs. We'll identify what's missing and what's duplicated.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">2</span> Build the pipeline</h3>
+          <p class="step-desc">Sources connected, data cleaned, pipeline tested against real data. Every integration includes error handling, retry logic, and failure alerts. You see it working before it goes live.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">3</span> Launch and monitor</h3>
+          <p class="step-desc">Pipeline goes live with automated monitoring. As your data sources evolve. new tools, new APIs, new questions. the pipeline evolves with you. Post-launch support included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">Related Services</h2>
+      <p class="section-subtitle">Data pipelines often work alongside these.</p>
+      <div class="related-row">
+        <a href="/services/data-visualization/" class="related-card card">
+          <h3 class="related-name">Data Visualization &amp; Dashboards</h3>
+          <p class="related-desc">Once your data is unified, dashboards give your team a real-time view of what matters most.</p>
+        </a>
+        <a href="/services/api-integrations/" class="related-card card">
+          <h3 class="related-name">API Integrations</h3>
+          <p class="related-desc">The connectors that feed your pipeline. robust, monitored integrations that don't break silently.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials />
+
+  <!-- Contact -->
+  <Contact
+    site={site}
+    title="Let's Get Your Data in One Place"
+    subtitle="30 minutes. Tell me where your data lives and I'll show you how to bring it all together."
+  />
+</Layout>
+
+<style>
+  .hero { position: relative; padding: 5.5rem 0 1.5rem; overflow: hidden; }
+  @media (min-width: 768px) { .hero { padding: 8rem 0 1.5rem; } }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero-row { display: flex; flex-direction: column; gap: 2.5rem; }
+  @media (min-width: 1024px) { .hero-row { flex-direction: row; align-items: flex-start; gap: 3.75rem; } }
+  .hero-content { flex: 1; min-width: 0; }
+  .hero-wheel { display: none; }
+  @media (min-width: 1024px) { .hero-wheel { display: flex; flex-shrink: 0; align-items: center; justify-content: center; min-height: 500px; } }
+  .hero-marquee-mobile { position: relative; z-index: 1; margin-top: 1.5rem; }
+  @media (min-width: 1024px) { .hero-marquee-mobile { display: none; } }
+  .hero-eyebrow { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--color-accent-light); margin-bottom: 0.625rem; }
+  .hero-title { font-size: 2rem; font-weight: 500; color: var(--color-text); line-height: 1.2; margin-bottom: 0.75rem; }
+  @media (min-width: 768px) { .hero-title { font-size: 3rem; } }
+  @media (min-width: 1024px) { .hero-title { font-size: 4rem; } }
+  .hero-accent { color: var(--color-accent-light); }
+  .hero-sub { font-size: 1rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1rem; max-width: 560px; }
+  @media (min-width: 768px) { .hero-sub { font-size: 1.125rem; } }
+  .hero-points { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem 1.5rem; }
+  @media (min-width: 768px) { .hero-points { gap: 1rem 2.5rem; } }
+  @media (min-width: 768px) and (max-width: 1023px) { .hero-points { grid-template-columns: repeat(3, 1fr); } }
+  .hero-points li { font-size: 0.9375rem; line-height: 1.5; color: var(--color-text-secondary); display: flex; align-items: center; gap: 0.625rem; }
+  @media (min-width: 768px) { .hero-points li { font-size: 1.125rem; } }
+  .hero-icon { font-size: 1.5rem; flex-shrink: 0; }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+  .section { position: relative; padding: 3rem 0; overflow: hidden; }
+  @media (min-width: 768px) { .section { padding: 4.5rem 0; } }
+  .section-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.75rem; }
+  @media (min-width: 768px) { .section-title { font-size: 2.25rem; } }
+  @media (min-width: 1024px) { .section-title { font-size: 3rem; } }
+  .section-subtitle { color: var(--color-text-muted); font-size: 0.9375rem; max-width: 600px; margin-bottom: 2rem; line-height: 1.7; }
+  @media (min-width: 768px) { .section-subtitle { font-size: 1.125rem; margin-bottom: 3rem; } }
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+  .card-item { padding: 1.25rem; transition: border-color 0.2s ease; }
+  @media (min-width: 768px) { .card-item { padding: 1.5rem; } }
+  .card-item:hover { border-color: rgba(255, 255, 255, 0.15); }
+  .card-header { display: flex; align-items: center; gap: 0.625rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .card-header { font-size: 1.125rem; } }
+  .card-icon { font-size: 1.25rem; flex-shrink: 0; }
+  .card-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .card-desc { font-size: 0.875rem; } }
+  .check-icon { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: var(--radius-full); background: rgba(34, 197, 94, 0.12); color: #22c55e; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+  .prose-block { max-width: 680px; }
+  .prose-text { font-size: 0.9375rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1.25rem; }
+  @media (min-width: 768px) { .prose-text { font-size: 1.0625rem; } }
+  .prose-highlight { color: var(--color-text-secondary); font-weight: 500; }
+  .steps-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .steps-row { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+  .step-card { padding: 1.5rem; transition: border-color 0.2s ease; }
+  .step-card:hover { border-color: rgba(255, 255, 255, 0.15); }
+  .step-header { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .step-header { font-size: 1.125rem; } }
+  .step-num { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-full); background: var(--color-accent-dim); color: var(--color-accent-light); font-weight: 700; font-size: 0.8125rem; flex-shrink: 0; }
+  .step-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); padding-left: 2.5rem; }
+  @media (min-width: 768px) { .step-desc { font-size: 0.875rem; } }
+  .related-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .related-row { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  .related-card { display: block; padding: 1.5rem; transition: border-color 0.2s ease, transform 0.2s ease; text-decoration: none; }
+  .related-card:hover { border-color: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+  .related-name { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .related-name { font-size: 1.125rem; } }
+  .related-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .related-desc { font-size: 0.875rem; } }
+</style>
