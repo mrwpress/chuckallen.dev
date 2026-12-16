@@ -260,13 +260,17 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
 
 <script>
   {
-  const track = document.getElementById('ts-track');
-  const template = document.getElementById('ts-card-template') as HTMLTemplateElement;
-  const ratingEl = document.getElementById('ts-rating');
-  const countEl = document.getElementById('ts-count');
-  const marquee = document.querySelector('.ts-marquee') as HTMLElement;
+  const marqueeTarget = document.querySelector('.ts-marquee') as HTMLElement;
+  if (marqueeTarget) {
+    const initTestimonials = () => {
+      const track = document.getElementById('ts-track');
+      const template = document.getElementById('ts-card-template') as HTMLTemplateElement;
+      const ratingEl = document.getElementById('ts-rating');
+      const countEl = document.getElementById('ts-count');
+      const marquee = marqueeTarget;
 
-  if (track && template && marquee) {
+      if (!track || !template) return;
+      {
 
   function starSvg() {
     return '<svg style="width:28px;height:28px;color:#facc15;fill:currentColor" aria-hidden="true"><use href="#icon-star"/></svg>';
@@ -366,6 +370,15 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
       if (data.reviews?.length) renderReviews(data);
     } catch {}
   }
-  } // end if (track && template && marquee)
-  } // end block scope
+      }
+    };
+    const io = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        io.disconnect();
+        initTestimonials();
+      }
+    }, { rootMargin: '200px' });
+    io.observe(marqueeTarget);
+  }
+  }
 </script>

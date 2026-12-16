@@ -103,8 +103,13 @@ const badgeItems = [
             <GoogleReviewBadge />
           </div>
         </div>
-        <!-- BadgeWheel removed for mobile perf testing -->
+        <div class="hero-wheel">
+          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
+        </div>
       </div>
+    </div>
+    <div class="hero-marquee-mobile">
+      <BadgeWheel items={badgeItems} />
     </div>
   </section>
 
@@ -254,7 +259,8 @@ const badgeItems = [
     </div>
   </section>
 
-  <!-- Testimonials removed for mobile perf testing -->
+  <!-- Testimonials -->
+  <Testimonials />
 
   <!-- Cost of Inaction -->
   <section id="cost" class="section">
