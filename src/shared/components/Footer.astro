@@ -249,8 +249,9 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 12px 20px;
+    justify-content: center;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 500px) {
     .footer-col-nav {
       justify-content: flex-start;
     }
@@ -292,8 +293,9 @@ const year = new Date().getFullYear();
   .footer-nap {
     color: var(--color-text-secondary, #d6d6d6);
     font-size: 1rem;
+    text-align: center;
   }
-  @media (min-width: 768px) {
+  @media (min-width: 500px) {
     .footer-nap {
       text-align: right;
     }
