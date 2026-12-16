@@ -230,15 +230,13 @@ const slots = [
 </style>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  {
     const wheel = document.querySelector('.badge-wheel') as HTMLElement;
-    if (!wheel) return;
+    const items = wheel ? JSON.parse(wheel.dataset.items || '[]') : [];
+    const slots = wheel ? JSON.parse(wheel.dataset.slots || '[]') : [];
+    const slotEls = wheel ? Array.from(wheel.querySelectorAll('.badge-slot')) as HTMLElement[] : [];
 
-    const items = JSON.parse(wheel.dataset.items || '[]');
-    const slots = JSON.parse(wheel.dataset.slots || '[]');
-    const slotEls = Array.from(wheel.querySelectorAll('.badge-slot')) as HTMLElement[];
-
-    if (!items.length || !slotEls.length) return;
+    if (wheel && items.length && slotEls.length) {
 
     let offset = 0;
     let interval: ReturnType<typeof setInterval>;
@@ -381,5 +379,6 @@ const slots = [
     wheel.addEventListener('mouseleave', () => {
       interval = setInterval(cycle, 2800);
     });
-  });
+    }
+  }
 </script>

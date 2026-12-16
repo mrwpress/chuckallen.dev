@@ -456,32 +456,32 @@ const clients = [
 </Layout>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  {
     const tiles = document.querySelectorAll('.pricing-tile');
     const detail = document.getElementById('pricing-detail');
-    if (!tiles.length || !detail) return;
+    if (tiles.length && detail) {
+      const panels = detail.querySelectorAll('.detail-inner');
+      let activeTier: string | null = null;
 
-    const panels = detail.querySelectorAll('.detail-inner');
-    let activeTier: string | null = null;
+      tiles.forEach((tile) => {
+        tile.addEventListener('click', () => {
+          const tier = (tile as HTMLElement).dataset.tier!;
 
-    tiles.forEach((tile) => {
-      tile.addEventListener('click', () => {
-        const tier = (tile as HTMLElement).dataset.tier!;
+          if (activeTier === tier) return;
 
-        if (activeTier === tier) return;
+          activeTier = tier;
+          tiles.forEach((t) => t.classList.remove('pricing-tile--active'));
+          tile.classList.add('pricing-tile--active');
 
-        activeTier = tier;
-        tiles.forEach((t) => t.classList.remove('pricing-tile--active'));
-        tile.classList.add('pricing-tile--active');
+          panels.forEach((p) => p.classList.remove('is-visible'));
+          const target = document.getElementById(`detail-${tier}`);
+          if (target) target.classList.add('is-visible');
 
-        panels.forEach((p) => p.classList.remove('is-visible'));
-        const target = document.getElementById(`detail-${tier}`);
-        if (target) target.classList.add('is-visible');
-
-        detail.classList.add('is-open');
+          detail.classList.add('is-open');
+        });
       });
-    });
-  });
+    }
+  }
 </script>
 
 <style>

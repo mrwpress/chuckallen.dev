@@ -508,20 +508,18 @@ const titleBarLabels: Record<string, string> = {
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
-    document.querySelectorAll('[data-animate]').forEach((wrap) => {
-      if (wrap.closest('[data-animated]')) return;
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            wrap.classList.add('visible');
-            wrap.setAttribute('data-animated', '');
-            observer.unobserve(wrap);
-          }
-        });
-      }, { threshold: 0.15 });
-      observer.observe(wrap);
-    });
+  document.querySelectorAll('[data-animate]').forEach((wrap) => {
+    if (wrap.closest('[data-animated]')) return;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          wrap.classList.add('visible');
+          wrap.setAttribute('data-animated', '');
+          observer.unobserve(wrap);
+        }
+      });
+    }, { threshold: 0.15 });
+    observer.observe(wrap);
   });
 </script>
 
