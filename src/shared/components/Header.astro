@@ -281,32 +281,30 @@ const { site } = Astro.props;
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const toggle = document.getElementById('mobile-menu-toggle');
-    const overlay = document.getElementById('mobile-nav-overlay');
-    const backdrop = document.getElementById('mobile-nav-backdrop');
-    const nav = document.getElementById('mobile-nav');
-    const top = document.getElementById('hamburger-top');
-    const mid = document.getElementById('hamburger-mid');
-    const bot = document.getElementById('hamburger-bot');
-    let open = false;
+  const toggle = document.getElementById('mobile-menu-toggle');
+  const overlay = document.getElementById('mobile-nav-overlay');
+  const backdrop = document.getElementById('mobile-nav-backdrop');
+  const nav = document.getElementById('mobile-nav');
+  const top = document.getElementById('hamburger-top');
+  const mid = document.getElementById('hamburger-mid');
+  const bot = document.getElementById('hamburger-bot');
+  let open = false;
 
-    function setMenu(state: boolean) {
-      open = state;
-      toggle?.setAttribute('aria-expanded', String(open));
-      if (overlay) overlay.style.pointerEvents = open ? 'auto' : 'none';
-      if (backdrop) backdrop.style.opacity = open ? '1' : '0';
-      if (nav) nav.style.transform = open ? 'translateX(0)' : 'translateX(-100%)';
-      if (top) top.style.transform = open ? 'rotate(45deg)' : 'translateY(-4px)';
-      if (mid) mid.style.opacity = open ? '0' : '1';
-      if (bot) bot.style.transform = open ? 'rotate(-45deg)' : 'translateY(4px)';
-    }
+  function setMenu(state: boolean) {
+    open = state;
+    toggle?.setAttribute('aria-expanded', String(open));
+    if (overlay) overlay.style.pointerEvents = open ? 'auto' : 'none';
+    if (backdrop) backdrop.style.opacity = open ? '1' : '0';
+    if (nav) nav.style.transform = open ? 'translateX(0)' : 'translateX(-100%)';
+    if (top) top.style.transform = open ? 'rotate(45deg)' : 'translateY(-4px)';
+    if (mid) mid.style.opacity = open ? '0' : '1';
+    if (bot) bot.style.transform = open ? 'rotate(-45deg)' : 'translateY(4px)';
+  }
 
-    toggle?.addEventListener('click', () => setMenu(!open));
-    backdrop?.addEventListener('click', () => setMenu(false));
+  toggle?.addEventListener('click', () => setMenu(!open));
+  backdrop?.addEventListener('click', () => setMenu(false));
 
-    nav?.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenu(false));
-    });
+  nav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setMenu(false));
   });
 </script>

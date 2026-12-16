@@ -126,6 +126,11 @@ const year = new Date().getFullYear();
     filter: blur(120px);
     pointer-events: none;
   }
+  @media (max-width: 767px) {
+    .footer-blob {
+      display: none;
+    }
+  }
   .footer-blob--left {
     width: 600px;
     height: 600px;

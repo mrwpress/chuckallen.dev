@@ -230,15 +230,17 @@ const slots = [
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
-    const wheel = document.querySelector('.badge-wheel') as HTMLElement;
-    if (!wheel) return;
+  {
+    const wheelTarget = document.querySelector('.badge-wheel') as HTMLElement;
+    if (wheelTarget) {
+      const initWheel = () => {
+        const wheel = wheelTarget;
+        const items = JSON.parse(wheel.dataset.items || '[]');
+        const slots = JSON.parse(wheel.dataset.slots || '[]');
+        const slotEls = Array.from(wheel.querySelectorAll('.badge-slot')) as HTMLElement[];
 
-    const items = JSON.parse(wheel.dataset.items || '[]');
-    const slots = JSON.parse(wheel.dataset.slots || '[]');
-    const slotEls = Array.from(wheel.querySelectorAll('.badge-slot')) as HTMLElement[];
-
-    if (!items.length || !slotEls.length) return;
+        if (!items.length || !slotEls.length) return;
+        {
 
     let offset = 0;
     let interval: ReturnType<typeof setInterval>;
@@ -381,5 +383,15 @@ const slots = [
     wheel.addEventListener('mouseleave', () => {
       interval = setInterval(cycle, 2800);
     });
-  });
+        }
+      };
+      const io = new IntersectionObserver((entries) => {
+        if (entries[0].isIntersecting) {
+          io.disconnect();
+          initWheel();
+        }
+      }, { rootMargin: '200px' });
+      io.observe(wheelTarget);
+    }
+  }
 </script>

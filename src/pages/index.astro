@@ -108,7 +108,6 @@ const badgeItems = [
         </div>
       </div>
     </div>
-    <!-- Mobile marquee (BadgeWheel hides desktop version internally, but we need a second instance outside the hidden wrapper) -->
     <div class="hero-marquee-mobile">
       <BadgeWheel items={badgeItems} />
     </div>
@@ -371,7 +370,7 @@ const badgeItems = [
   .hero {
     position: relative;
     padding: 4rem 0 1.5rem;
-    overflow: hidden;
+    overflow: clip;
   }
   @media (min-width: 768px) {
     .hero {
@@ -561,7 +560,7 @@ const badgeItems = [
   .section {
     position: relative;
     padding: 3rem 0;
-    overflow: hidden;
+    overflow: clip;
   }
   @media (min-width: 768px) {
     .section {

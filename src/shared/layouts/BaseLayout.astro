@@ -1,5 +1,4 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import SEOHead from '../components/SEOHead.astro';
 import type { SiteConfig } from '../utils/config';
 import {
@@ -130,7 +129,6 @@ const schemas = [
     <!-- Site-specific head content -->
     <slot name="head" />
 
-    <ClientRouter />
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to main content</a>
