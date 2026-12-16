@@ -73,12 +73,17 @@ const { site } = Astro.props;
   <nav class="mobile-nav" aria-label="Mobile navigation" id="mobile-nav">
     {site.navItems.map((item: any) => (
       item.children ? (
-        <>
-          <a href={item.href} class="mobile-nav-link">{item.label}</a>
-          {item.children.map((child: any) => (
-            <a href={child.href} class="mobile-nav-link mobile-nav-child" data-astro-reload>{child.label}</a>
-          ))}
-        </>
+        <div class="mobile-nav-group">
+          <button class="mobile-nav-link mobile-nav-toggle" type="button" aria-expanded="false">
+            {item.label}
+            <svg class="mobile-nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="mobile-nav-children" hidden>
+            {item.children.map((child: any) => (
+              <a href={child.href} class="mobile-nav-link mobile-nav-child" data-astro-reload>{child.label}</a>
+            ))}
+          </div>
+        </div>
       ) : (
         <a href={item.href} class="mobile-nav-link">{item.label}</a>
       )
@@ -234,11 +239,51 @@ const { site } = Astro.props;
     background: rgba(255, 255, 255, 0.05);
   }
 
-  /* ── Mobile nav children ── */
+  /* ── Mobile nav accordion ── */
+  .mobile-nav-group {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-nav-toggle {
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .mobile-nav-chevron {
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .mobile-nav-toggle[aria-expanded="true"] .mobile-nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .mobile-nav-children {
+    flex-direction: column;
+  }
+
+  .mobile-nav-children[hidden] {
+    display: none;
+  }
+
+  .mobile-nav-children:not([hidden]) {
+    display: flex;
+  }
+
   .mobile-nav-child {
-    padding-left: 2rem;
-    font-size: 0.9375rem;
+    padding-left: 2.5rem;
+    font-size: 0.875rem;
     color: var(--color-text-muted);
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 
   /* ── Logo (centered) ── */
@@ -335,6 +380,8 @@ const { site } = Astro.props;
     background: var(--color-surface);
     transform: translateX(-100%);
     transition: transform 0.3s ease;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   .mobile-nav-link {
@@ -397,5 +444,16 @@ const { site } = Astro.props;
 
   nav?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenu(false));
+  });
+
+  // Mobile services accordion
+  document.querySelectorAll('.mobile-nav-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const children = btn.nextElementSibling as HTMLElement;
+      if (!children) return;
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      children.hidden = expanded;
+    });
   });
 </script>
