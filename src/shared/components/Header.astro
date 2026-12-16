@@ -267,8 +267,15 @@ const { site } = Astro.props;
   }
 
   .mobile-nav-children {
-    display: flex;
     flex-direction: column;
+  }
+
+  .mobile-nav-children[hidden] {
+    display: none;
+  }
+
+  .mobile-nav-children:not([hidden]) {
+    display: flex;
   }
 
   .mobile-nav-child {
