@@ -25,8 +25,22 @@ const { site } = Astro.props;
 
     <!-- Desktop: navigation -->
     <nav class="nav-desktop" aria-label="Main navigation">
-      {site.navItems.map((item) => (
-        <a href={item.href} class="nav-link">{item.label}</a>
+      {site.navItems.map((item: any) => (
+        item.children ? (
+          <div class="nav-dropdown">
+            <a href={item.href} class="nav-link nav-link--has-children">
+              {item.label}
+              <svg class="nav-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+            </a>
+            <div class="nav-dropdown-menu">
+              {item.children.map((child: any) => (
+                <a href={child.href} class="nav-dropdown-link" data-astro-reload>{child.label}</a>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <a href={item.href} class="nav-link">{item.label}</a>
+        )
       ))}
     </nav>
 
@@ -57,8 +71,17 @@ const { site } = Astro.props;
 <div class="mobile-overlay" id="mobile-nav-overlay">
   <div class="mobile-backdrop" id="mobile-nav-backdrop"></div>
   <nav class="mobile-nav" aria-label="Mobile navigation" id="mobile-nav">
-    {site.navItems.map((item) => (
-      <a href={item.href} class="mobile-nav-link">{item.label}</a>
+    {site.navItems.map((item: any) => (
+      item.children ? (
+        <>
+          <a href={item.href} class="mobile-nav-link">{item.label}</a>
+          {item.children.map((child: any) => (
+            <a href={child.href} class="mobile-nav-link mobile-nav-child" data-astro-reload>{child.label}</a>
+          ))}
+        </>
+      ) : (
+        <a href={item.href} class="mobile-nav-link">{item.label}</a>
+      )
     ))}
     <a href={`mailto:${site.email}`} class="mobile-nav-email">
       <svg class="mobile-nav-email-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
@@ -69,7 +92,7 @@ const { site } = Astro.props;
   </nav>
 </div>
 
-<style>
+<style is:global>
   /* ── Header ── */
   .site-header {
     position: fixed;
@@ -147,6 +170,74 @@ const { site } = Astro.props;
     transition: color 0.2s ease;
   }
   .nav-link:hover {
+    color: var(--color-text-muted);
+  }
+
+  /* ── Desktop dropdown ── */
+  .nav-dropdown {
+    position: relative;
+  }
+
+  .nav-link--has-children {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .nav-chevron {
+    transition: transform 0.2s ease;
+  }
+
+  .nav-dropdown:hover .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    padding-top: 8px;
+    min-width: 220px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    padding: 8px 0;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+  }
+
+  .nav-dropdown:hover .nav-dropdown-menu {
+    display: block;
+  }
+
+  .nav-dropdown-menu::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+  }
+
+  .nav-dropdown-link {
+    display: block;
+    padding: 8px 16px;
+    font-size: 0.9375rem;
+    color: var(--color-text-secondary);
+    transition: color 0.15s ease, background 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .nav-dropdown-link:hover {
+    color: var(--color-text);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* ── Mobile nav children ── */
+  .mobile-nav-child {
+    padding-left: 2rem;
+    font-size: 0.9375rem;
     color: var(--color-text-muted);
   }
 

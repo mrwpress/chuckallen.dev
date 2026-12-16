@@ -64,7 +64,16 @@ export const site: SiteConfig = {
   },
 
   navItems: [
-    { label: 'Services', href: '/#services' },
+    { label: 'Services', href: '/#services', children: [
+      { label: 'Automation', href: '/services/automation/' },
+      { label: 'API Integrations', href: '/services/api-integrations/' },
+      { label: 'Data Visualization', href: '/services/data-visualization/' },
+      { label: 'Data Tracking', href: '/services/data-tracking/' },
+      { label: 'Custom Software', href: '/services/custom-software/' },
+      { label: 'Website Design', href: '/services/website-design/' },
+      { label: 'CMS Solutions', href: '/services/cms-solutions/' },
+      { label: 'Performance', href: '/services/performance-optimization/' },
+    ]},
     { label: 'Work', href: '/#work' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/#contact' },

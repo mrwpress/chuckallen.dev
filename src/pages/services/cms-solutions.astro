@@ -1,0 +1,418 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import GridBackground from '../../shared/components/GridBackground.astro';
+import BadgeWheel from '../../shared/components/BadgeWheel.astro';
+import Contact from '../../shared/components/Contact.astro';
+import { site } from '../../config/site';
+import { yearsExperience } from '../../shared/utils/config';
+import { serviceSchema } from '../../shared/utils/schema';
+import GoogleReviewBadge from '../../components/GoogleReviewBadge.astro';
+import Testimonials from '../../components/Testimonials.astro';
+
+const years = yearsExperience(site);
+const pageUrl = new URL('/services/cms-solutions/', site.url).href;
+
+const schema = serviceSchema({
+  name: 'CMS & Headless Content Management Solutions',
+  description: 'Custom CMS solutions. headless WordPress, EmDash, and modern content management that gives your team editing power without the platform baggage.',
+  url: pageUrl,
+  site,
+  serviceType: 'Content Management System Development',
+  category: 'Web Development',
+});
+
+const badgeItems = [
+  { label: 'Headless CMS', icon: '/images/badge-layers.svg' },
+  { label: 'EmDash CMS', icon: '/images/badge-code.svg' },
+  { label: 'WordPress', icon: '/images/badge-puzzle.svg' },
+  { label: 'API Integrations', icon: '/images/badge-api.svg' },
+  { label: 'Custom Solutions', icon: '/images/badge-automation.svg' },
+  { label: 'Post-Launch Support', icon: '/images/badge-headset.svg' },
+];
+---
+
+<Layout
+  title="CMS & Headless Content Management. Chuck Allen Development"
+  description={`Custom CMS solutions that let your team edit content without the WordPress baggage. Headless architecture, EmDash, and modern content management. ${years}+ years experience.`}
+  extraSchemas={[schema]}
+>
+  <!-- Hero -->
+  <section class="hero">
+    <GridBackground />
+    <div class="hero-inner section-container">
+      <div class="hero-row">
+        <div class="hero-content">
+          <p class="hero-eyebrow">CMS &amp; Headless Solutions</p>
+          <h1 class="hero-title">Your team needs to edit content.<br /><span class="hero-accent">They shouldn't need a developer to do it.</span></h1>
+          <p class="hero-sub">
+            You want a fast, modern website. but your team also needs to update text, swap images, and
+            publish new pages without calling a developer every time. Traditional CMS platforms gave you
+            editing power at the cost of speed, security, and sanity. Headless architecture gives you both.
+          </p>
+          <ul class="hero-points">
+            <li><span class="hero-icon" aria-hidden="true">✏️</span>Edit content, not code</li>
+            <li><span class="hero-icon" aria-hidden="true">⚡</span>Sub-second page loads</li>
+            <li><span class="hero-icon" aria-hidden="true">🛡️</span>No plugin vulnerabilities</li>
+            <li><span class="hero-icon" aria-hidden="true">💸</span>$0/month hosting</li>
+            <li><span class="hero-icon" aria-hidden="true">🔑</span>You own everything</li>
+            <li><span class="hero-icon" aria-hidden="true">📱</span>Works on every device</li>
+          </ul>
+          <div class="hero-actions">
+            <a href={site.calendly} target="_blank" rel="noopener" class="btn-primary">Book a Free Strategy Call</a>
+            <a href="#how-it-works" class="btn-outline">See How It Works</a>
+            <GoogleReviewBadge />
+          </div>
+        </div>
+        <div class="hero-wheel">
+          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
+        </div>
+      </div>
+    </div>
+    <div class="hero-marquee-mobile">
+      <BadgeWheel items={badgeItems} />
+    </div>
+  </section>
+
+  <!-- Pain Points -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">The CMS Problem</h2>
+      <p class="section-subtitle">
+        Traditional content management systems solved one problem and created a dozen more. If any of this is happening to you, there's a better way.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🐌</span> WordPress is dragging you down</h3>
+          <p class="card-desc">Page builders, bloated themes, 30+ plugins. Your site takes 4 seconds to load, fails Core Web Vitals, and Google is penalizing you for it. The CMS that was supposed to make things easy made everything slow.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔒</span> Security is a constant anxiety</h3>
+          <p class="card-desc">WordPress powers 43% of the web. which makes it the #1 target for attacks. Over 834,000 vulnerabilities were reported across WordPress plugins and themes last year alone. Every unpatched plugin is an open door.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">💸</span> Monthly costs that never end</h3>
+          <p class="card-desc">Hosting, premium plugins, security monitoring, backup services, maintenance plans. A "free" CMS is costing you $100–$200/month before you even consider developer time.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🤷</span> Can't edit without breaking things</h3>
+          <p class="card-desc">The page builder looked easy in the demo. Now every edit shifts the layout, and your team is afraid to touch anything. You need a developer for tasks that should take 30 seconds.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔗</span> Locked into a platform</h3>
+          <p class="card-desc">Wix, Squarespace, WordPress.com. they own your content in ways you don't realize until you try to leave. Your data, your design, your domain. none of it is truly portable.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="card-icon" aria-hidden="true">🔧</span> Updates that break your site</h3>
+          <p class="card-desc">WordPress core update, plugin conflict, white screen of death. Your site goes down on a Tuesday because a plugin you forgot existed pushed an automatic update.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solutions -->
+  <section id="how-it-works" class="section">
+    <GridBackground blobColor="rgba(220,38,38,0.04)" />
+    <div class="section-container">
+      <h2 class="section-title">The Headless Approach</h2>
+      <p class="section-subtitle">
+        Separate the content from the code. Your team edits in a clean interface. The website renders from a fast, static frontend. No plugins, no vulnerabilities, no bloat.
+      </p>
+      <div class="card-grid">
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> EmDash CMS</h3>
+          <p class="card-desc">A lightweight, modern CMS built for exactly this use case. Clean editing interface, structured content types, media management. deployed on Cloudflare Workers with zero monthly hosting cost.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Headless WordPress</h3>
+          <p class="card-desc">Keep WordPress as your content editor. your team already knows it. But serve the frontend through Astro or Next.js so the site loads in under a second. Best of both worlds.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> WordPress migration</h3>
+          <p class="card-desc">Full migration from traditional WordPress to modern architecture. Content preserved, URLs redirected, SEO maintained. Your hosting bill drops to $0 and your PageSpeed hits 95+.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Custom content types</h3>
+          <p class="card-desc">Services, team members, case studies, FAQs, testimonials. structured content your team can manage through a clean interface, not a page builder.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Media management</h3>
+          <p class="card-desc">Upload images once, they're automatically optimized. AVIF, WebP, responsive sizes. No manual resizing, no Photoshop, no guessing what format to use.</p>
+        </div>
+        <div class="card-item card">
+          <h3 class="card-header"><span class="check-icon" aria-hidden="true">&#10003;</span> Custom extensions</h3>
+          <p class="card-desc">Need a contact form, booking widget, or custom calculator? Built as a first-class feature, not a third-party plugin that could break or get discontinued.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prose -->
+  <section class="section">
+    <div class="section-container">
+      <div class="prose-block">
+        <h2 class="section-title">Why This Works Better</h2>
+        <p class="prose-text">
+          Traditional CMS platforms couple your content, your design, and your infrastructure into
+          one monolithic system. When one piece needs updating, everything is at risk. Headless
+          architecture decouples them. your content lives in a clean editor, your frontend is
+          static and fast, and neither one can break the other.
+        </p>
+        <p class="prose-text">
+          I've built CMS-powered sites on EmDash for clients who needed full content control without
+          the WordPress overhead. The result: sites that load in under a second, cost nothing to host,
+          and let the team update content the same day without calling me.
+        </p>
+        <p class="prose-text prose-highlight">
+          {years}+ years working with WordPress. and {years - 2}+ years helping businesses move
+          beyond it. I know what WordPress does well, where it falls apart, and exactly when a
+          migration makes financial sense.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">
+        Whether it's a fresh build or a migration, the process is designed to get your team editing content quickly.
+      </p>
+      <div class="steps-row">
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">1</span> Assess your content needs</h3>
+          <p class="step-desc">Free strategy call. What content does your team update? How often? What's the current pain point? This determines whether EmDash, headless WordPress, or a static build is the right fit.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">2</span> Build and migrate</h3>
+          <p class="step-desc">Your site gets built on modern architecture with a clean editing interface. If migrating from WordPress, all content transfers, URLs redirect, and SEO is preserved.</p>
+        </div>
+        <div class="step-card card">
+          <h3 class="step-header"><span class="step-num">3</span> Train and launch</h3>
+          <p class="step-desc">Your team gets a walkthrough of the content editor. It's simple enough that most people are editing confidently within 15 minutes. Post-launch support included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Related Services -->
+  <section class="section">
+    <div class="section-container">
+      <h2 class="section-title">Related Services</h2>
+      <p class="section-subtitle">CMS solutions often pair with these.</p>
+      <div class="related-row">
+        <a href="/services/website-design/" class="related-card card">
+          <h3 class="related-name">Website Design &amp; Development</h3>
+          <p class="related-desc">The frontend that your CMS powers. fast, modern, and built for performance from the ground up.</p>
+        </a>
+        <a href="/services/performance-optimization/" class="related-card card">
+          <h3 class="related-name">Performance Optimization</h3>
+          <p class="related-desc">Already have a WordPress site that's slow? Optimization or migration. I'll tell you which one makes financial sense.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <Testimonials />
+
+  <!-- Contact -->
+  <Contact
+    site={site}
+    title="Your Team Should Own Their Content"
+    subtitle="30 minutes. Tell me what your team needs to edit and I'll show you the cleanest way to make it happen."
+  />
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .hero {
+    position: relative;
+    padding: 5.5rem 0 1.5rem;
+    overflow: hidden;
+  }
+  @media (min-width: 768px) {
+    .hero { padding: 8rem 0 1.5rem; }
+  }
+
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-row {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+  @media (min-width: 1024px) {
+    .hero-row {
+      flex-direction: row;
+      align-items: flex-start;
+      gap: 3.75rem;
+    }
+  }
+
+  .hero-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .hero-wheel {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .hero-wheel {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      min-height: 500px;
+    }
+  }
+
+  .hero-marquee-mobile {
+    position: relative;
+    z-index: 1;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .hero-marquee-mobile { display: none; }
+  }
+
+  .hero-eyebrow {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--color-accent-light);
+    margin-bottom: 0.625rem;
+  }
+
+  .hero-title {
+    font-size: 2rem;
+    font-weight: 500;
+    color: var(--color-text);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  @media (min-width: 768px) {
+    .hero-title { font-size: 3rem; }
+  }
+  @media (min-width: 1024px) {
+    .hero-title { font-size: 4rem; }
+  }
+
+  .hero-accent { color: var(--color-accent-light); }
+
+  .hero-sub {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-text-muted);
+    margin-bottom: 1rem;
+    max-width: 560px;
+  }
+  @media (min-width: 768px) {
+    .hero-sub { font-size: 1.125rem; }
+  }
+
+  .hero-points {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.25rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 1.5rem;
+  }
+  @media (min-width: 768px) {
+    .hero-points { gap: 1rem 2.5rem; }
+  }
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero-points { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  .hero-points li {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+  }
+  @media (min-width: 768px) {
+    .hero-points li { font-size: 1.125rem; }
+  }
+
+  .hero-icon { font-size: 1.5rem; flex-shrink: 0; }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  /* ── Sections ── */
+  .section { position: relative; padding: 3rem 0; overflow: hidden; }
+  @media (min-width: 768px) { .section { padding: 4.5rem 0; } }
+
+  .section-title { font-size: 1.5rem; font-weight: 700; color: var(--color-text); margin-bottom: 0.75rem; }
+  @media (min-width: 768px) { .section-title { font-size: 2.25rem; } }
+  @media (min-width: 1024px) { .section-title { font-size: 3rem; } }
+
+  .section-subtitle { color: var(--color-text-muted); font-size: 0.9375rem; max-width: 600px; margin-bottom: 2rem; line-height: 1.7; }
+  @media (min-width: 768px) { .section-subtitle { font-size: 1.125rem; margin-bottom: 3rem; } }
+
+  /* ── Card Grid ── */
+  .card-grid { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+  @media (min-width: 1024px) { .card-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  .card-item { padding: 1.25rem; transition: border-color 0.2s ease; }
+  @media (min-width: 768px) { .card-item { padding: 1.5rem; } }
+  .card-item:hover { border-color: rgba(255, 255, 255, 0.15); }
+
+  .card-header { display: flex; align-items: center; gap: 0.625rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .card-header { font-size: 1.125rem; } }
+
+  .card-icon { font-size: 1.25rem; flex-shrink: 0; }
+
+  .card-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .card-desc { font-size: 0.875rem; } }
+
+  .check-icon { display: flex; align-items: center; justify-content: center; width: 1.5rem; height: 1.5rem; border-radius: var(--radius-full); background: rgba(34, 197, 94, 0.12); color: #22c55e; font-size: 0.75rem; font-weight: 700; flex-shrink: 0; }
+
+  /* ── Prose Block ── */
+  .prose-block { max-width: 680px; }
+  .prose-text { font-size: 0.9375rem; line-height: 1.7; color: var(--color-text-muted); margin-bottom: 1.25rem; }
+  @media (min-width: 768px) { .prose-text { font-size: 1.0625rem; } }
+  .prose-highlight { color: var(--color-text-secondary); font-weight: 500; }
+
+  /* ── Steps ── */
+  .steps-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .steps-row { grid-template-columns: repeat(3, 1fr); gap: 1.25rem; } }
+
+  .step-card { padding: 1.5rem; transition: border-color 0.2s ease; }
+  .step-card:hover { border-color: rgba(255, 255, 255, 0.15); }
+
+  .step-header { display: flex; align-items: center; gap: 0.75rem; font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .step-header { font-size: 1.125rem; } }
+
+  .step-num { display: flex; align-items: center; justify-content: center; width: 1.75rem; height: 1.75rem; border-radius: var(--radius-full); background: var(--color-accent-dim); color: var(--color-accent-light); font-weight: 700; font-size: 0.8125rem; flex-shrink: 0; }
+
+  .step-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); padding-left: 2.5rem; }
+  @media (min-width: 768px) { .step-desc { font-size: 0.875rem; } }
+
+  /* ── Related Services ── */
+  .related-row { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+  @media (min-width: 768px) { .related-row { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; } }
+
+  .related-card { display: block; padding: 1.5rem; transition: border-color 0.2s ease, transform 0.2s ease; text-decoration: none; }
+  .related-card:hover { border-color: rgba(255, 255, 255, 0.15); transform: translateY(-2px); }
+
+  .related-name { font-size: 1rem; font-weight: 600; color: var(--color-text); margin-bottom: 0.5rem; }
+  @media (min-width: 768px) { .related-name { font-size: 1.125rem; } }
+
+  .related-desc { font-size: 0.8125rem; line-height: 1.6; color: var(--color-text-muted); }
+  @media (min-width: 768px) { .related-desc { font-size: 0.875rem; } }
+</style>
