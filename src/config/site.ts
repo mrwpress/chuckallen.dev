@@ -73,6 +73,8 @@ export const site: SiteConfig = {
       { label: 'Website Design', href: '/services/website-design/' },
       { label: 'CMS Solutions', href: '/services/cms-solutions/' },
       { label: 'Performance', href: '/services/performance-optimization/' },
+      { label: 'Rescue Projects', href: '/services/rescue-projects/' },
+      { label: 'WordPress Migration', href: '/services/wordpress-migration/' },
     ]},
     { label: 'Work', href: '/#work' },
     { label: 'About', href: '/about' },
