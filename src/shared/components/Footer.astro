@@ -62,6 +62,9 @@ const year = new Date().getFullYear();
       </p>
       <a href={`tel:+1${site.phone}`} class="footer-nap-link">{site.phoneFormatted}</a>
 
+      <!-- Chamber of Commerce Badge -->
+      <div id="cadev-coc-badge" class="footer-coc-badge"></div>
+
       <!-- Legal links -->
       {site.legalLinks.length > 0 && (
         <nav class="footer-legal" aria-label="Legal links">
@@ -78,6 +81,24 @@ const year = new Date().getFullYear();
     </div>
   </div>
 </footer>
+
+<script is:inline>
+  window.addEventListener('load', function() {
+    var el = document.getElementById('cadev-coc-badge');
+    if (!el) return;
+    var s = document.createElement('script');
+    s.src = 'https://parkerchamberorcommerce.chambermaster.com/Content/Script/Member.js';
+    s.onload = function() {
+      if (typeof MNI !== 'undefined') {
+        new MNI.Widgets.Member('cadev-coc-badge', {
+          member: 17103,
+          styleTemplate: '#@id{text-align:center;position:relative}#@id .mn-widget-member-name{font-weight:700}#@id .mn-widget-member-logo{max-width:100%}'
+        }).create();
+      }
+    };
+    document.head.appendChild(s);
+  });
+</script>
 
 <style>
   /* ── Footer ── */
@@ -261,6 +282,12 @@ const year = new Date().getFullYear();
   }
   .footer-legal-link:hover {
     color: var(--color-text);
+  }
+
+  .footer-coc-badge {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+    min-height: 40px;
   }
 
   .footer-copyright {
