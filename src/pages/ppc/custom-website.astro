@@ -521,7 +521,7 @@ const clients = [
 </Layout>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     const tiles = document.querySelectorAll('.pricing-tile');
     const detail = document.getElementById('pricing-detail');
     if (!tiles.length || !detail) return;

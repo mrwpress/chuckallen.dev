@@ -230,7 +230,7 @@ const slots = [
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     const wheel = document.querySelector('.badge-wheel') as HTMLElement;
     if (!wheel) return;
 

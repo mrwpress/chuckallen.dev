@@ -259,7 +259,7 @@ const hasReviews = reviewsData && Array.isArray(reviewsData.reviews) && reviewsD
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
   const track = document.getElementById('ts-track');
   const template = document.getElementById('ts-card-template') as HTMLTemplateElement;
   const ratingEl = document.getElementById('ts-rating');

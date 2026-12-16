@@ -462,7 +462,7 @@ const turnstileSiteKey = site.turnstileSiteKey;
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     const chatLink = document.querySelector('a[href="#chat"]');
     const backdrop = document.getElementById('chat-modal-backdrop') as HTMLElement;
     const closeBtn = document.getElementById('chat-modal-close');

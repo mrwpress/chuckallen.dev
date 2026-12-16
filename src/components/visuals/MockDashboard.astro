@@ -508,7 +508,7 @@ const titleBarLabels: Record<string, string> = {
 </div>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-animate]').forEach((wrap) => {
       if (wrap.closest('[data-animated]')) return;
       const observer = new IntersectionObserver((entries) => {

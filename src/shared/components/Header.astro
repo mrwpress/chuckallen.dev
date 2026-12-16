@@ -281,7 +281,7 @@ const { site } = Astro.props;
 </style>
 
 <script>
-  document.addEventListener('astro:page-load', () => {
+  document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.getElementById('mobile-menu-toggle');
     const overlay = document.getElementById('mobile-nav-overlay');
     const backdrop = document.getElementById('mobile-nav-backdrop');
