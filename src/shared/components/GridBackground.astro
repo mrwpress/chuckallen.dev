@@ -46,6 +46,11 @@ const { class: className = '', blobColor = 'var(--color-accent-dim)' } = Astro.p
     filter: blur(120px);
     pointer-events: none;
   }
+  @media (max-width: 767px) {
+    .grid-backdrop-blob {
+      display: none;
+    }
+  }
   .grid-backdrop-blob--left {
     width: 600px;
     height: 600px;
