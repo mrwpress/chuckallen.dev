@@ -57,7 +57,7 @@ const year = new Date().getFullYear();
         )}
         <a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
         <p class="footer-nap">
-          {site.address.street && `${site.address.street}, `}{site.address.city && `${site.address.city}, `}{site.address.region}{site.address.postalCode && ` ${site.address.postalCode}`}
+          {site.address.street && `${site.address.street}, `}{site.address.city && `${site.address.city}`}<br />{site.address.region}{site.address.postalCode && ` ${site.address.postalCode}`}
         </p>
         <a href={`tel:+1${site.phone}`} class="footer-nap-link">{site.phoneFormatted}</a>
       </div>
