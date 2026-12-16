@@ -34,38 +34,52 @@ const year = new Date().getFullYear();
 
     <hr class="footer-divider" />
 
-    <!-- Bottom section -->
-    <div class="footer-bottom">
-      <!-- Social icons -->
-      {site.socialLinks.length > 0 && (
-        <div class="footer-social">
-          {site.socialLinks.map((social) => (
-            <a
-              href={social.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="footer-social-link"
-              aria-label={social.label}
-            >
-              <Fragment set:html={social.icon} />
-            </a>
+    <!-- 3-column grid -->
+    <div class="footer-columns">
+      <!-- Left: Logo + Nav -->
+      <div class="footer-col footer-col--left">
+        <a href="/" class="footer-col-logo" aria-label={`${site.name} home`}>
+          <slot name="logo-footer" />
+        </a>
+        <nav class="footer-col-nav" aria-label="Footer navigation (column)">
+          {site.navItems.map((link) => (
+            <a href={link.href} class="footer-nav-link">{link.label}</a>
           ))}
-        </div>
-      )}
+        </nav>
+      </div>
 
-      <!-- Email -->
-      <a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
+      <!-- Center: Chamber badge -->
+      <div class="footer-col footer-col--center">
+        <div id="cadev-coc-badge" class="footer-coc-badge"></div>
+      </div>
 
-      <!-- NAP -->
-      <p class="footer-nap">
-        {site.address.street && `${site.address.street}, `}{site.address.city && `${site.address.city}, `}{site.address.region}{site.address.postalCode && ` ${site.address.postalCode}`}
-      </p>
-      <a href={`tel:+1${site.phone}`} class="footer-nap-link">{site.phoneFormatted}</a>
+      <!-- Right: Social + Contact -->
+      <div class="footer-col footer-col--right">
+        {site.socialLinks.length > 0 && (
+          <div class="footer-social">
+            {site.socialLinks.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-link"
+                aria-label={social.label}
+              >
+                <Fragment set:html={social.icon} />
+              </a>
+            ))}
+          </div>
+        )}
+        <a href={`mailto:${site.email}`} class="footer-email">{site.email}</a>
+        <p class="footer-nap">
+          {site.address.street && `${site.address.street}, `}{site.address.city && `${site.address.city}, `}{site.address.region}{site.address.postalCode && ` ${site.address.postalCode}`}
+        </p>
+        <a href={`tel:+1${site.phone}`} class="footer-nap-link">{site.phoneFormatted}</a>
+      </div>
+    </div>
 
-      <!-- Chamber of Commerce Badge -->
-      <div id="cadev-coc-badge" class="footer-coc-badge"></div>
-
-      <!-- Legal links -->
+    <!-- Legal + Copyright (full width below columns) -->
+    <div class="footer-bottom-bar">
       {site.legalLinks.length > 0 && (
         <nav class="footer-legal" aria-label="Legal links">
           {site.legalLinks.map((link) => (
@@ -73,8 +87,6 @@ const year = new Date().getFullYear();
           ))}
         </nav>
       )}
-
-      <!-- Copyright -->
       <p class="footer-copyright">
         &copy; {year} {site.legalName} | All Rights Reserved
       </p>
@@ -206,11 +218,64 @@ const year = new Date().getFullYear();
     margin-bottom: 48px;
   }
 
-  .footer-bottom {
+  /* ── 3-Column Grid ── */
+  .footer-columns {
     display: flex;
     flex-direction: column;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+  }
+  @media (min-width: 768px) {
+    .footer-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+  }
+
+  .footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .footer-col--left {
     align-items: center;
-    gap: 24px;
+  }
+  @media (min-width: 768px) {
+    .footer-col--left {
+      align-items: flex-start;
+    }
+  }
+
+  .footer-col--center {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-col--right {
+    align-items: center;
+  }
+  @media (min-width: 768px) {
+    .footer-col--right {
+      align-items: flex-end;
+    }
+  }
+
+  .footer-col-logo {
+    display: block;
+  }
+
+  .footer-col-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+  @media (min-width: 768px) {
+    .footer-col-nav {
+      justify-content: flex-start;
+    }
   }
 
   /* ── Social ── */
@@ -249,7 +314,11 @@ const year = new Date().getFullYear();
   .footer-nap {
     color: var(--color-text-secondary, #d6d6d6);
     font-size: 1rem;
-    text-align: center;
+  }
+  @media (min-width: 768px) {
+    .footer-nap {
+      text-align: right;
+    }
   }
 
   .footer-nap-link {
@@ -260,7 +329,21 @@ const year = new Date().getFullYear();
     color: var(--color-text);
   }
 
-  /* ── Legal ── */
+  /* ── Chamber Badge ── */
+  .footer-coc-badge {
+    min-height: 40px;
+  }
+
+  /* ── Bottom Bar (legal + copyright) ── */
+  .footer-bottom-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
   .footer-legal {
     display: flex;
     flex-wrap: wrap;
@@ -284,16 +367,9 @@ const year = new Date().getFullYear();
     color: var(--color-text);
   }
 
-  .footer-coc-badge {
-    margin-top: 1rem;
-    margin-bottom: 0.5rem;
-    min-height: 40px;
-  }
-
   .footer-copyright {
     color: var(--color-text-secondary, #d6d6d6);
     font-size: 0.875rem;
     text-align: center;
-    margin-top: 0.5rem;
   }
 </style>
