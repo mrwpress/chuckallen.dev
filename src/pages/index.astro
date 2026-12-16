@@ -103,14 +103,8 @@ const badgeItems = [
             <GoogleReviewBadge />
           </div>
         </div>
-        <div class="hero-wheel">
-          <BadgeWheel items={badgeItems} checkmarkIcon="/images/badge-checkmark.svg" />
-        </div>
+        <!-- BadgeWheel removed for mobile perf testing -->
       </div>
-    </div>
-    <!-- Mobile marquee (BadgeWheel hides desktop version internally, but we need a second instance outside the hidden wrapper) -->
-    <div class="hero-marquee-mobile">
-      <BadgeWheel items={badgeItems} />
     </div>
   </section>
 
@@ -260,8 +254,7 @@ const badgeItems = [
     </div>
   </section>
 
-  <!-- Testimonials -->
-  <Testimonials />
+  <!-- Testimonials removed for mobile perf testing -->
 
   <!-- Cost of Inaction -->
   <section id="cost" class="section">
