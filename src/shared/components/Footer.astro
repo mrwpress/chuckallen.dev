@@ -19,38 +19,23 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="footer-inner section-container">
-    <!-- Logo + nav -->
-    <div class="footer-top">
-      <a href="/" class="footer-logo" aria-label={`${site.name} home`}>
-        <slot name="logo" />
-      </a>
-
-      <nav class="footer-nav" aria-label="Footer navigation">
-        {site.navItems.map((link) => (
-          <a href={link.href} class="footer-nav-link">{link.label}</a>
-        ))}
-      </nav>
-    </div>
-
-    <hr class="footer-divider" />
-
     <!-- 3-column grid -->
     <div class="footer-columns">
-      <!-- Left: Logo + Nav -->
+      <!-- Left: Chamber badge -->
       <div class="footer-col footer-col--left">
+        <div id="cadev-coc-badge" class="footer-coc-badge"></div>
+      </div>
+
+      <!-- Center: Logo + Nav -->
+      <div class="footer-col footer-col--center">
         <a href="/" class="footer-col-logo" aria-label={`${site.name} home`}>
-          <slot name="logo-footer" />
+          <slot name="logo" />
         </a>
-        <nav class="footer-col-nav" aria-label="Footer navigation (column)">
+        <nav class="footer-col-nav" aria-label="Footer navigation">
           {site.navItems.map((link) => (
             <a href={link.href} class="footer-nav-link">{link.label}</a>
           ))}
         </nav>
-      </div>
-
-      <!-- Center: Chamber badge -->
-      <div class="footer-col footer-col--center">
-        <div id="cadev-coc-badge" class="footer-coc-badge"></div>
       </div>
 
       <!-- Right: Social + Contact -->
@@ -178,31 +163,6 @@ const year = new Date().getFullYear();
     }
   }
 
-  .footer-top {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 32px;
-    margin-bottom: 48px;
-  }
-
-  .footer-logo {
-    display: block;
-  }
-
-  .footer-nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-  }
-  @media (min-width: 768px) {
-    .footer-nav {
-      gap: 32px;
-    }
-  }
-
   .footer-nav-link {
     color: var(--color-text-secondary, #d6d6d6);
     font-size: 1rem;
@@ -210,12 +170,6 @@ const year = new Date().getFullYear();
   }
   .footer-nav-link:hover {
     color: var(--color-text);
-  }
-
-  .footer-divider {
-    border: none;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
-    margin-bottom: 48px;
   }
 
   /* ── 3-Column Grid ── */
@@ -230,7 +184,7 @@ const year = new Date().getFullYear();
       display: grid;
       grid-template-columns: 1fr 1fr 1fr;
       gap: 2rem;
-      align-items: start;
+      align-items: center;
     }
   }
 
@@ -332,6 +286,19 @@ const year = new Date().getFullYear();
   /* ── Chamber Badge ── */
   .footer-coc-badge {
     min-height: 40px;
+  }
+  .footer-coc-badge :global(.mn-widget-member-name) {
+    font-size: 0.9375rem;
+    color: var(--color-text, #fff);
+    font-weight: 700;
+  }
+  .footer-coc-badge :global(.mn-widget-member-text) {
+    font-size: 0.8125rem;
+    color: var(--color-accent, #dc2626);
+  }
+  .footer-coc-badge :global(.mn-widget-member-logo) {
+    max-width: 180px;
+    margin-top: 0.5rem;
   }
 
   /* ── Bottom Bar (legal + copyright) ── */
