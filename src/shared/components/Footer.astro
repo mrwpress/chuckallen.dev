@@ -60,6 +60,7 @@ const year = new Date().getFullYear();
           {site.address.street && `${site.address.street}, `}{site.address.city && `${site.address.city}`}<br />{site.address.region}{site.address.postalCode && ` ${site.address.postalCode}`}
         </p>
         <a href={`tel:+1${site.phone}`} class="footer-nap-link">{site.phoneFormatted}</a>
+        <p class="footer-tagline">Serving Denver, the Front Range, and clients nationwide.</p>
       </div>
     </div>
 
@@ -312,6 +313,18 @@ const year = new Date().getFullYear();
   }
   .footer-nap-link:hover {
     color: var(--color-text);
+  }
+
+  .footer-tagline {
+    color: var(--color-text-dim, #888);
+    font-size: 0.8125rem;
+    text-align: center;
+    font-style: italic;
+  }
+  @media (min-width: 500px) {
+    .footer-tagline {
+      text-align: right;
+    }
   }
 
   /* ── Chamber Badge ── */
