@@ -6,10 +6,10 @@ export const site: SiteConfig = {
   url: 'https://chuckallen.dev',
   locale: 'en_US',
   author: 'Chuck Allen',
-  foundingDate: '2025',
+  foundingDate: '2008',
 
-  defaultTitle: 'Chuck Allen — Senior Web Developer & Technical Lead',
-  defaultDescription: 'Senior developer specializing in Astro, Next.js, Vue, React, and Node. Data visualization, automation, scalable architecture, and serverless design for agencies and dev teams.',
+  defaultTitle: 'Web Developer in Denver, CO — Automation & Custom Software',
+  defaultDescription: 'Denver developer building workflow automation, API integrations, custom dashboards, and fast websites for Colorado businesses. 18+ years experience.',
   defaultOgImage: '/images/og-default.png',
 
   email: 'chuck@chuckallen.dev',

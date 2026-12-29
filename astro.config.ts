@@ -15,6 +15,10 @@ export default defineConfig({
         const path = new URL(page).pathname;
         return !path.startsWith('/ppc/') && !path.startsWith('/payment/');
       },
+      serialize: (item) => ({
+        ...item,
+        lastmod: new Date().toISOString(),
+      }),
     }),
   ],
   build: {
