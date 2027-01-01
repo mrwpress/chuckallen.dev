@@ -12,6 +12,7 @@ import Testimonials from '../components/Testimonials.astro';
 import gearlinxLogo from '../assets/images/clients/gearlinx-logo.png';
 import csodLogo from '../assets/images/clients/csod-logo.png';
 import blbtLogo from '../assets/images/clients/blbt-logo.png';
+import blackcapLogo from '../assets/images/clients/blackcap-logo.png';
 
 const clients = [
   {
@@ -61,6 +62,22 @@ const clients = [
     loadTime: '0.5s',
     quote: 'We found a break even on our site after just 9 months of leaving expensive hosting behind. Money in our pocket ever since.',
     timeline: 'Built in 11 days',
+  },
+  {
+    name: 'Blackcap Photography',
+    logo: blackcapLogo,
+    logoInvert: false,
+    url: 'https://blackcapphotography.com',
+    type: 'Wedding Photography',
+    metrics: [
+      { label: 'Monthly cost', before: '$16/mo', after: '$0/mo' },
+      { label: 'Maintenance', before: '2 hrs/mo', after: '0 hrs/mo' },
+      { label: 'Core Web Vitals', before: '1/3', after: '3/3' },
+    ],
+    psiScore: 100,
+    loadTime: '0.8s',
+    quote: 'Beautiful website! Very happy with my results.',
+    timeline: 'Built in 2 weeks',
   },
 ];
 
