@@ -26,8 +26,8 @@ const clients = [
       { label: 'Maintenance', before: '6 hrs/mo', after: '0 hrs/mo' },
       { label: 'Core Web Vitals', before: '1/3', after: '3/3' },
     ],
-    psiScore: 97,
-    loadTime: '0.6s',
+    psiScore: 100,
+    loadTime: '0.8s',
     quote: 'We went from a sluggish WordPress site to something our sales team actually wants to share with prospects.',
     timeline: 'Built in 12 days',
   },
@@ -58,8 +58,8 @@ const clients = [
       { label: 'Maintenance', before: '5 hrs/mo', after: '0 hrs/mo' },
       { label: 'Core Web Vitals', before: '1/3', after: '3/3' },
     ],
-    psiScore: 97,
-    loadTime: '0.5s',
+    psiScore: 98,
+    loadTime: '1.1s',
     quote: 'We found a break even on our site after just 9 months of leaving expensive hosting behind. Money in our pocket ever since.',
     timeline: 'Built in 11 days',
   },
@@ -252,14 +252,14 @@ const badgeItems = [
               </p>
             </div>
             <div class="proof-right">
-              <div class="psi-badge" aria-label={`PageSpeed score ${client.psiScore}`}>
+              <div class="psi-badge" aria-label={`Performance score ${client.psiScore}`}>
                 <svg class="psi-ring" viewBox="0 0 120 120">
                   <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8" />
                   <circle cx="60" cy="60" r="52" fill="none" stroke="#22c55e" stroke-width="8" stroke-linecap="round" stroke-dasharray="327" stroke-dashoffset={`${327 - (327 * client.psiScore) / 100}`} transform="rotate(-90 60 60)" />
                 </svg>
                 <div class="psi-inner">
                   <span class="psi-score">{client.psiScore}</span>
-                  <span class="psi-label">PageSpeed</span>
+                  <span class="psi-label">Performance</span>
                 </div>
               </div>
               <div class="speed-stat">
